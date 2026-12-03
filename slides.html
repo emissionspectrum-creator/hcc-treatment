@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本院 HCC 治療 protocol(草案)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* viewer */
+html,body{margin:0;height:100%;background:#05090D;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:block}
+#stage aside{display:none}
+x-connector{display:block;position:relative;box-sizing:border-box}
+x-connector.v{width:0;border-left:3px solid currentColor;margin:0 auto}
+x-connector.h{height:0;border-top:3px solid currentColor;align-self:center}
+x-connector.v:not([head=none])::after{content:"";position:absolute;left:-9.5px;bottom:-1px;border:8px solid transparent;border-top:11px solid currentColor;border-bottom:0}
+x-connector.h:not([head=none])::after{content:"";position:absolute;right:-1px;top:-9.5px;border:8px solid transparent;border-left:11px solid currentColor;border-right:0}
+#nav{position:fixed;right:12px;bottom:10px;display:flex;gap:8px;align-items:center;font:14px/1 "Noto Sans TC",sans-serif;color:#9FB0BD;opacity:.35;transition:opacity .2s}
+#nav:hover,#nav:focus-within{opacity:1}
+#nav button{min-width:40px;height:36px;border-radius:8px;border:1px solid #5E7387;background:#1A2733;color:#E8EEF2;font:inherit;font-size:18px;cursor:pointer}
+@media print{html,body{overflow:visible;height:auto;background:none}#nav{display:none}#stage{position:static;transform:none!important}#stage>section{display:block;position:relative;break-after:page}}
+@page{size:1920px 1080px;margin:0}
+/* deck.css */
+section{background:#111A22;color:#E8EEF2;font-family:'Noto Sans TC',Arial,sans-serif;padding:128px;box-sizing:border-box}
+section.fl{padding:128px 128px 160px}
+section.ev{background:#16222D;padding:128px 128px 250px}
+section.cv{background:#0C141B}
+h1{font-size:104px;font-weight:700;line-height:1.15;margin:0 0 40px}
+h2{font-size:52px;font-weight:700;line-height:1.15;margin:0 0 28px}
+p{margin:0}
+.eyebrow{font-size:28px;font-weight:700;color:#5FD0BE;letter-spacing:2px;margin:0 0 16px}
+.lede{font-size:36px;line-height:1.5;color:#C3D0DA}
+.ptr{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.3;color:#9FB0BD}
+.dg{display:flex;flex-direction:column;align-items:stretch}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.g3.gap{row-gap:32px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);column-gap:32px}
+.gA{display:grid;grid-template-columns:800px 400px 400px;column-gap:32px}
+.g22{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rowx{display:flex;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.hg{width:56px;flex:none;display:flex;align-items:center;justify-content:center}
+.hg.top{align-items:flex-start;padding-top:35px;box-sizing:border-box}
+.cc{display:flex;justify-content:center}
+.sp{height:24px}
+x-connector{color:#9FB0BD;border-width:3px}
+.bar{height:0;border-top:3px solid #9FB0BD}
+.bar3{margin:0 267px}
+.bar2{margin:0 408px}
+.barA{margin:0 200px 0 400px}
+.nd{border:2px solid;border-radius:12px;padding:12px 20px;box-sizing:border-box;min-height:98px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center}
+.nd.one{min-height:70px}
+.nd.ctr{align-self:center;width:900px}
+.nd.left{text-align:left;padding:20px 24px;min-height:180px;justify-content:flex-start;gap:8px}
+.nt{font-size:28px;font-weight:700;line-height:1.3}
+.ns{font-size:24px;line-height:1.4}
+.cell{border:2px solid;border-radius:12px;padding:12px 18px;font-size:24px;line-height:1.4;box-sizing:border-box}
+.n0{background:#1E2C39;border-color:#5E7387;color:#E8EEF2}
+.teal{background:#0F4A43;border-color:#3FB9A6;color:#D6F5EF}
+.amber{background:#4A3608;border-color:#E0A93B;color:#FBE8BF}
+.gray{background:#2A3440;border-color:#8A99A8;color:#DCE3EA}
+.two{display:flex;gap:56px}
+.e{flex:1;min-width:0;margin:0;padding-left:28px;font-size:24px;line-height:1.45}
+.e li{margin-bottom:12px}
+.refs{position:absolute;left:128px;bottom:56px;width:1664px;font-size:24px;line-height:1.35;color:#9FB0BD;border-top:2px solid #3A4A59;padding-top:14px}
+.rl{display:flex;flex-direction:column;gap:10px}
+.rf{font-size:24px;line-height:1.35}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;margin-top:48px}
+.ix{font-size:28px;line-height:1.4;color:#E8EEF2}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="cv" data-transition="fade">
+<p class="eyebrow">肝膽腸胃科 · 多專科團隊討論用</p>
+<h1>本院 HCC 治療 protocol<br>(草案)</h1>
+<p class="lede">先過患者關卡,再依腫瘤條件分為 A 到 E 五類;<br>前半為流程圖,後半為 Q&amp;A 佐證資料與 reference</p>
+<p class="ptr">整理日期 2026-11-16|主要依據:EASL 2025、BCLC 2026、AASLD 2023、台灣肝癌醫學會 2025 中期肝癌共識</p>
+<aside>這份草案把治療分成五類。報告只講前半的流程圖;後半每張流程圖的下一頁就是佐證,Q&amp;A 時直接跳到該頁。</aside>
+</section>
+<section id="ov" class="fl" data-transition="fade">
+<h2>總流程:先過患者關卡,再分五類</h2>
+<div class="dg"><div class="nd n0 ctr"><p class="nt">患者關卡</p><p class="ns">肝功能、體能狀態、移植資格</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar3"></div><div class="g3"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g3"><div class="nd n0 one"><p class="nt">Child-Pugh A,PS 0–2</p></div><div class="nd n0 one"><p class="nt">Child-Pugh B7–9,PS 0–2</p></div><div class="nd n0 one"><p class="nt">Child-Pugh C 或 PS 3–4</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">A 治癒性治療</p><p class="ns">Ablation、切除、移植</p></div><div class="nd n0"><p class="nt">先評估 A、B 類選項</p><p class="ns">可行者歸 A 或 B 類</p></div><div class="nd n0"><p class="nt">先評估移植資格</p><p class="ns">可移植者歸 A 類</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">B 適合 TACE</p><p class="ns">界線清楚,可選擇性栓塞</p></div><div class="nd amber"><p class="nt">D 有條件的全身性治療</p><p class="ns">MDT 個案決定,先定停藥條件</p></div><div class="nd amber"><p class="nt">E1 選擇性免疫治療試行</p><p class="ns">PS 0–2,符合條件,需登錄</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">C 全身性治療</p><p class="ns">TACE 不適合或失敗,BCLC C</p></div><div></div><div class="nd gray"><p class="nt">E2 最佳支持療法</p><p class="ns">PS 3–4 或不符合條件</p></div></div></div>
+<p class="ptr">綠色:常規路徑|橘色:個案決定或需院內共識|灰色:轉出或支持療法|Q&amp;A 佐證:第 11 頁</p>
+<aside>直向箭頭代表不適合或治療失敗時往下一類。肝功能改變時回到最上面重新過關卡。</aside>
+</section>
+<section id="fa" class="fl" data-transition="fade">
+<h2>A 類:治癒性治療的內部分流</h2>
+<div class="dg"><div class="nd n0 ctr"><p class="nt">第一問:肝臟狀態</p><p class="ns">Child-Pugh、門脈高壓、ICG-R15</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar barA"></div><div class="gA"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="gA"><div class="nd n0"><p class="nt">代償良好,無 CSPH</p><p class="ns">進入第二問:腫瘤型態</p></div><div class="nd n0"><p class="nt">有 CSPH 或 B7–9</p><p class="ns">不做 major 切除</p></div><div class="nd n0"><p class="nt">失代償</p><p class="ns">腫瘤在移植標準內</p></div></div><div class="gA"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="gA"><div class="g22"><div class="nd teal"><p class="nt">單顆,小於 2 cm</p><p class="ns">Ablation 或切除,兩者等效</p></div><div class="nd amber"><p class="nt">單顆,2 到 3–4 cm</p><p class="ns">切除或 ablation,院內定案</p></div><div class="nd teal"><p class="nt">單顆,大於 3–4 cm</p><p class="ns">切除;不可切則評估移植</p></div><div class="nd teal"><p class="nt">2–3 顆,每顆 3 cm 內</p><p class="ns">移植優先,否則 ablation</p></div></div><div class="nd teal" style="align-self:start"><p class="nt">Ablation 優先</p><p class="ns">或微創小切除、評估移植</p></div><div class="nd teal" style="align-self:start"><p class="nt">評估移植</p><p class="ns">AFP 不超過 1,000</p></div></div><div class="sp"></div><div class="g3"><div class="nd n0"><p class="nt">切除後在 Milan 內復發</p><p class="ns">移植為首選</p></div><div class="nd n0"><p class="nt">超出 Milan 但可降階</p><p class="ns">先走 B 類,成功後回 A 類</p></div><div class="nd n0"><p class="nt">三種治療都不可行</p><p class="ns">轉 B 類;單顆可考慮 TARE、放療</p></div></div></div>
+<p class="ptr">最下排為例外與出口|橘色為指引分歧處|Q&amp;A 佐證:第 13、14 頁</p>
+<aside>先問肝臟狀態,肝臟條件好的再依腫瘤型態選治療。</aside>
+</section>
+<section id="fb" class="fl" data-transition="fade">
+<h2>B 類:TACE 的兩道篩選與再評估</h2>
+<div class="dg"><div class="rowx"><div class="nd n0" style="flex:1"><p class="nt">第一關:可做選擇性栓塞嗎?</p><p class="ns">結節界線清楚、門脈血流保留</p></div><div class="hg"><x-connector style="width:40px"></x-connector></div><div class="nd gray" style="width:400px"><p class="nt">否:轉 C 類</p><p class="ns">瀰漫、浸潤、廣泛雙葉</p></div></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="nd n0 ctr"><p class="nt">是:第二關,腫瘤負荷與肝功能</p><p class="ns">Up-to-7、up-to-11 與 mALBI 分級</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar3"></div><div class="g3"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">Up-to-7 內,mALBI 1–2a</p><p class="ns">TACE,首選超選擇性</p></div><div class="nd amber"><p class="nt">7 到 11 之間或 mALBI 2b</p><p class="ns">MDT:TACE 或直接轉 C 類</p></div><div class="nd gray"><p class="nt">超出 up-to-11</p><p class="ns">轉 C 類</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"></div></div><div class="g3"><div class="nd n0" style="grid-column:span 2"><p class="nt">每次 TACE 後評估</p><p class="ns">影像反應、AFP、ALBI 分級有無惡化</p></div><div></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"></div></div><div class="g3"><div class="nd teal"><p class="nt">有反應</p><p class="ns">續做;降階成功回 A 類</p></div><div class="nd gray"><p class="nt">無反應或肝功能惡化</p><p class="ns">連續 1–2 次即轉 C 類</p></div><div></div></div></div>
+<p class="ptr">切點採 up-to-7 或 up-to-11 待院內共識|Q&amp;A 佐證:第 16、17 頁</p>
+<aside>重點是每次 TACE 後都要再評估,在肝功能惡化之前轉換治療。</aside>
+</section>
+<section id="fc" class="fl" data-transition="fade">
+<h2>C 類:全身性治療</h2>
+<div class="dg"><div class="g3"><div class="nd n0 one"><p class="nt">不適合 TACE 的 BCLC B</p></div><div class="nd n0 one"><p class="nt">TACE 失敗或抗性</p></div><div class="nd n0 one"><p class="nt">BCLC C:血管侵犯或肝外轉移</p></div></div><div class="g3"><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div></div><div class="bar bar3"></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="nd n0 ctr"><p class="nt">有免疫治療的禁忌嗎?</p><p class="ns">自體免疫疾病、器官移植後</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar2"></div><div class="g2"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g2"><div class="nd teal"><p class="nt">沒有:免疫組合治療</p><p class="ns">含 bevacizumab 者先評估靜脈瘤</p></div><div class="nd teal"><p class="nt">有:TKI</p><p class="ns">Lenvatinib 或 sorafenib</p></div></div><div class="g2"><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div></div><div class="bar bar2"></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="nd n0 ctr"><p class="nt">定期評估</p><p class="ns">影像、AFP、肝功能與體能狀態</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar3"></div><div class="g3"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">反應良好</p><p class="ns">評估轉化,回 A 或 B 類</p></div><div class="nd gray"><p class="nt">腫瘤進展</p><p class="ns">換第二線藥物</p></div><div class="nd amber"><p class="nt">肝功能或體能惡化</p><p class="ns">重新過關卡,轉 D 或 E 類</p></div></div></div>
+<p class="ptr">具體藥物與線別待確認健保給付與院內藥品後補入|Q&amp;A 佐證:第 19 頁</p>
+<aside>三個來源匯入;評估後有三個去向,其中反應良好者可以往回走。</aside>
+</section>
+<section id="fd" class="fl" data-transition="fade">
+<h2>D 類:有條件的全身性治療</h2>
+<div class="dg"><div class="rowx"><div class="col"><div class="nd n0 one"><p class="nt">1. 先排除可治癒選項</p></div><p class="cell teal">小腫瘤可 ablation 或移植:歸 A 類</p><p class="cell teal">B7 且可超選擇性栓塞:歸 B 類</p><p class="cell n0">都不可行才進入 D 類</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd n0 one"><p class="nt">2. MDT 確認進入條件</p></div><p class="cell amber">Child-Pugh B7–9,PS 0–2</p><p class="cell amber">無難治性腹水、無明顯肝性腦病變</p><p class="cell amber">已處理可逆因素:抗病毒、戒酒、感染控制</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd n0 one"><p class="nt">3. 治療選擇</p></div><p class="cell amber">以免疫治療為主,單用或組合</p><p class="cell amber">含 bevacizumab 者先評估靜脈瘤</p><p class="cell amber">TKI 在 B8–9 效益有限、毒性常見</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd n0 one"><p class="nt">4. 評估與停藥</p></div><p class="cell n0">6–8 週與 12 週評估影像、AFP、肝功能</p><p class="cell gray">肝功能持續惡化或 PS 3 以上:停藥,轉 E 類</p><p class="cell teal">恢復到 Child-Pugh A:回 A、B、C 重新分類</p></div></div></div>
+<p class="ptr">對象:Child-Pugh B7–9、PS 0–2,且 A、B 類選項不可行|Q&amp;A 佐證:第 21 頁</p>
+<aside>D 類有統合分析支持,但存活比 Child-Pugh A 差,所以要先定停藥條件。</aside>
+</section>
+<section id="fe" class="fl" data-transition="fade">
+<h2>E 類:Child-Pugh C 或 PS 3–4</h2>
+<div class="dg"><div class="rowx"><div class="col"><div class="nd n0 one"><p class="nt">1. 先評估移植</p></div><p class="cell teal">腫瘤在移植標準內、AFP 不超過 1,000:歸 A 類</p><p class="cell n0">非移植候選人才往下</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd amber one"><p class="nt">2. E1 進入條件</p></div><p class="cell amber">患者充分了解後主動要求</p><p class="cell amber">PS 0–2;無難治性腹水、無明顯腦病變</p><p class="cell amber">肝功能惡化部分可歸因於腫瘤</p><p class="cell amber">已處理可逆因素</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd amber one"><p class="nt">3. E1 執行方式</p></div><p class="cell amber">知情同意:中位存活約 4 個月,90 天死亡約四成</p><p class="cell amber">6–8 週與 12 週評估 AFP 與影像</p><p class="cell amber">惡化、嚴重免疫不良反應、PS 3 以上即停</p><p class="cell amber">全例登錄,累積本院資料</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd gray one"><p class="nt">4. E2 最佳支持療法</p></div><p class="cell gray">PS 3–4、不符合 E1 條件、或患者選擇</p><p class="cell gray">症狀控制為主,緩和照護團隊介入</p><p class="cell gray">E1 停藥後亦轉入</p></div></div></div>
+<p class="ptr">E1 為例外路徑,證據僅有少數回溯性資料,因此要求登錄|Q&amp;A 佐證:第 23 頁</p>
+<aside>E1 不是常規建議,是為了回應臨床上確實有人受益、但資料不足的現況。</aside>
+</section>
+<section id="open" class="fl" data-transition="fade">
+<h2>尚待院內共識的六個切點</h2>
+<div class="dg"><div class="g3 gap"><div class="nd amber left"><p class="nt">單顆 2 到 3–4 cm 歸誰</p><p class="ns">EASL 建議切除,BCLC 以 ablation 為首選替代;需內外科共識</p></div><div class="nd amber left"><p class="nt">Ablation 的大小上限</p><p class="ns">寫 3 cm 或 4 cm;近大血管、膽管、包膜下如何處理</p></div><div class="nd amber left"><p class="nt">B 類的腫瘤負荷切點</p><p class="ns">採 up-to-7 或 up-to-11;兩者之間的患者如何處理</p></div><div class="nd amber left"><p class="nt">何時啟動移植評估</p><p class="ns">所有 Milan 內患者都照會,或只照會肝功能不佳與復發者</p></div><div class="nd amber left"><p class="nt">C、D 類的用藥清單</p><p class="ns">取決於健保給付與院內藥品,尚未查證現行給付條件</p></div><div class="nd amber left"><p class="nt">E1 的登錄欄位與負責人</p><p class="ns">基線特徵、90 天存活、反應、停藥原因;由誰維護</p></div></div></div>
+<p class="ptr">這六點定案後,protocol 即可定稿</p>
+
+</section>
+<section id="qa" class="cv" data-transition="fade">
+<p class="eyebrow">後半</p>
+<h1>Q&amp;A 佐證資料</h1>
+<p class="lede">每張流程圖重覆一次,下一頁即為對應的數據與 reference</p>
+<div class="idx">
+<p class="ix">總流程與分類架構:第 10、11 頁</p><p class="ix">A 類 治癒性治療:第 12 到 14 頁</p><p class="ix">B 類 TACE:第 15 到 17 頁</p>
+<p class="ix">C 類 全身性治療:第 18、19 頁</p><p class="ix">D 類 有條件的全身性治療:第 20、21 頁</p><p class="ix">E 類 Child-Pugh C:第 22、23 頁</p>
+<p class="ix">完整 reference:第 24、25 頁</p>
+</div>
+</section>
+<section id="q-ov" class="fl" data-transition="fade">
+<h2>總流程(重覆)</h2>
+<div class="dg"><div class="nd n0 ctr"><p class="nt">患者關卡</p><p class="ns">肝功能、體能狀態、移植資格</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar3"></div><div class="g3"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g3"><div class="nd n0 one"><p class="nt">Child-Pugh A,PS 0–2</p></div><div class="nd n0 one"><p class="nt">Child-Pugh B7–9,PS 0–2</p></div><div class="nd n0 one"><p class="nt">Child-Pugh C 或 PS 3–4</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">A 治癒性治療</p><p class="ns">Ablation、切除、移植</p></div><div class="nd n0"><p class="nt">先評估 A、B 類選項</p><p class="ns">可行者歸 A 或 B 類</p></div><div class="nd n0"><p class="nt">先評估移植資格</p><p class="ns">可移植者歸 A 類</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">B 適合 TACE</p><p class="ns">界線清楚,可選擇性栓塞</p></div><div class="nd amber"><p class="nt">D 有條件的全身性治療</p><p class="ns">MDT 個案決定,先定停藥條件</p></div><div class="nd amber"><p class="nt">E1 選擇性免疫治療試行</p><p class="ns">PS 0–2,符合條件,需登錄</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">C 全身性治療</p><p class="ns">TACE 不適合或失敗,BCLC C</p></div><div></div><div class="nd gray"><p class="nt">E2 最佳支持療法</p><p class="ns">PS 3–4 或不符合條件</p></div></div></div>
+<p class="ptr">綠色:常規路徑|橘色:個案決定或需院內共識|灰色:轉出或支持療法|佐證見下一頁</p>
+
+</section>
+<section id="ev-ov" class="ev" data-transition="fade">
+<h2>佐證:分類架構</h2>
+<div class="two"><ul class="e"><li><b>BCLC D 的定義:</b>PS 3–4 或 Child-Pugh C,與腫瘤大小無關 [23]</li><li><b>移植優先於歸入 D 期:</b>移植不可行時才歸為末期並給予最佳支持療法 [24]</li><li><b>BCLC 2026 維持五期:</b>預期中位存活 0/A 期超過 5 年、B 期超過 2.5 年、C 期約 2 年;D 期約 3 個月 [2][25]</li><li><b>B 期定義更明確:</b>超過 3 顆,或 3 顆以內但至少一顆大於 3 cm [2]</li><li><b>B 期三個亞群:</b>符合擴大移植標準;界線清楚可 TACE;瀰漫浸潤型走全身性治療 [2]</li></ul><ul class="e"><li><b>Child-Pugh B 仍可能治癒:</b>CSPH 與 Child-Pugh B 對微創小範圍切除不是絕對禁忌(證據等級 3,弱建議)[1]</li><li><b>失代償的早期 HCC:</b>合併 CSPH 或失代償肝硬化者,移植為首選 [3]</li><li><b>ALBI 的角色:</b>BCLC 2026 認可為 Child-Pugh 的補充,用於區分代償與失代償 [2]</li><li><b>PS 0–2 為本院決定:</b>BCLC 原本要求 0、A、B 期為 PS 0;PS 2 接受切除或移植仍須通過麻醉與手術風險評估</li><li><b>BCLC 2026 的 CUSE 架構:</b>分期只是起點,複雜個案由 MDT 依可行性、風險與患者價值調整 [2]</li></ul></div>
+<p class="refs">[1] EASL. J Hepatol 2025;82:315　[2] Reig M. J Hepatol 2026;84:631(內容取自評論與勘誤圖)　[3] AASLD. Hepatology 2023;78:1922　[23] ESMO. Ann Oncol 2010;21(S5):v59　[24] EASL. J Hepatol 2018;69:182　[25] Reig M. J Hepatol 2022;76:681(BCLC 2022,D 期 3 個月)</p>
+</section>
+<section id="q-a" class="fl" data-transition="fade">
+<h2>A 類(重覆)</h2>
+<div class="dg"><div class="nd n0 ctr"><p class="nt">第一問:肝臟狀態</p><p class="ns">Child-Pugh、門脈高壓、ICG-R15</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar barA"></div><div class="gA"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="gA"><div class="nd n0"><p class="nt">代償良好,無 CSPH</p><p class="ns">進入第二問:腫瘤型態</p></div><div class="nd n0"><p class="nt">有 CSPH 或 B7–9</p><p class="ns">不做 major 切除</p></div><div class="nd n0"><p class="nt">失代償</p><p class="ns">腫瘤在移植標準內</p></div></div><div class="gA"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div></div><div class="gA"><div class="g22"><div class="nd teal"><p class="nt">單顆,小於 2 cm</p><p class="ns">Ablation 或切除,兩者等效</p></div><div class="nd amber"><p class="nt">單顆,2 到 3–4 cm</p><p class="ns">切除或 ablation,院內定案</p></div><div class="nd teal"><p class="nt">單顆,大於 3–4 cm</p><p class="ns">切除;不可切則評估移植</p></div><div class="nd teal"><p class="nt">2–3 顆,每顆 3 cm 內</p><p class="ns">移植優先,否則 ablation</p></div></div><div class="nd teal" style="align-self:start"><p class="nt">Ablation 優先</p><p class="ns">或微創小切除、評估移植</p></div><div class="nd teal" style="align-self:start"><p class="nt">評估移植</p><p class="ns">AFP 不超過 1,000</p></div></div><div class="sp"></div><div class="g3"><div class="nd n0"><p class="nt">切除後在 Milan 內復發</p><p class="ns">移植為首選</p></div><div class="nd n0"><p class="nt">超出 Milan 但可降階</p><p class="ns">先走 B 類,成功後回 A 類</p></div><div class="nd n0"><p class="nt">三種治療都不可行</p><p class="ns">轉 B 類;單顆可考慮 TARE、放療</p></div></div></div>
+<p class="ptr">最下排為例外與出口|佐證見後兩頁</p>
+
+</section>
+<section id="ev-a1" class="ev" data-transition="fade">
+<h2>佐證 A-1:切除</h2>
+<div class="two"><ul class="e"><li><b>品質目標:</b>周術期死亡率低於 3%、併發症低於 20%、術後肝衰竭低於 5%(證據等級 2,強建議)[1]</li><li><b>Major 切除的絕對禁忌:</b>CSPH 與 Child-Pugh B;major 指超過 2 個 segment(等級 3,強建議)[1]</li><li><b>單顆大於 2 cm:</b>肝功能保留、殘肝足夠時建議切除(等級 2,強建議,共識 86%)[1]</li><li><b>單顆小於 2 cm:</b>切除與熱消融等效;需 major 切除時選 ablation(等級 2,強建議,共識 100%)[1]</li><li><b>多發腫瘤:</b>可切時,切除與局部治療無法分出優劣(等級 2,弱建議)[1]</li><li><b>BCLC 2026:</b>單顆 3–4 cm 以內,經皮熱消融(尤其 microwave)為手術的首選替代 [2]</li></ul><ul class="e"><li><b>風險分層(543 例):</b>術後失代償率低風險 4.9%、中風險 28.6%、高風險 60%;肝相關死亡 4.4%、9%、25% [8]</li><li><b>分層因子:</b>門脈高壓、major 切除、MELD 大於 9;各自的 OR 為 2.20、2.41、2.26 [8]</li><li><b>中國 2024 指引:</b>Child-Pugh A 且 ICG-R15 低於 30% 為手術必要條件;殘肝需 40% 以上(肝硬化)或 30% 以上(正常肝)[9]</li><li><b>Makuuchi 準則:</b>ICG-R15 低於 10% 可 major 切除,10–19% 半肝,20–29% 單一 segment,30–39% 局部切除;1,429 例僅 1 例死亡 [10]</li><li><b>CSPH 非侵入性判定:</b>LSM 25 kPa 以上可確認;LSM 15 kPa 以下且血小板 150 以上可排除 [22]</li><li><b>不建議:</b>以切除作為降階到移植標準的手段;術後常規輔助治療 [1]</li></ul></div>
+<p class="refs">[1] EASL. J Hepatol 2025;82:315　[2] Reig M. J Hepatol 2026;84:631　[8] Citterio D. JAMA Surg 2016;151:846　[9] 中國原發性肝癌診療指南 2024 年版　[10] Imamura H. J Hepatobiliary Pancreat Surg 2005;12:16　[22] Bañares J. J Hepatol 2026;84:543</p>
+</section>
+<section id="ev-a2" class="ev" data-transition="fade">
+<h2>佐證 A-2:Ablation 與移植</h2>
+<div class="two"><ul class="e"><li><b>熱消融方式:</b>RFA 與 microwave 沒有哪一種較優(等級 2,強建議)[1]</li><li><b>Ablate-and-wait:</b>單顆小於 2 cm 的移植候選人可先 ablation,復發再移植 [1]</li><li><b>Milan 標準:</b>單顆 5 cm 以內,或 3 顆以內且每顆 3 cm 以內;不適合切除者應評估移植(等級 2,強建議)[1]</li><li><b>AFP:</b>超過 1,000 ng/mL 為絕對禁忌;降階後須低於 1,000 並維持 3 個月(等級 3,強建議)[1]</li><li><b>美國標準:</b>AFP 原本超過 1,000 者須降到 500 以下 [3]</li><li><b>超出標準者:</b>降階到 Milan 內才列入;降不下來者預後差(等級 2,強建議)[1]</li></ul><ul class="e"><li><b>等待期:</b>預期超過 6 個月且肝功能允許時,加做局部治療(等級 4,強建議)[1]</li><li><b>活體移植:</b>有經驗的中心可對選定患者進行(等級 3,強建議)[1]</li><li><b>無肝硬化且超出 Milan:</b>原則上不建議移植(等級 4,弱建議)[1]</li><li><b>切除後:</b>Milan 內復發者移植為首選 [3];病理高風險者觀察超過 6 個月後可考慮 [1]</li><li><b>移植後復發:</b>可用 sorafenib 或 lenvatinib;不建議免疫檢查點抑制劑(排斥風險)[1]</li><li><b>台灣:</b>健保採 UCSF 標準(單顆 6.5 cm 以內;或 3 顆以內、最大 4.5 cm、總徑 8 cm 以內);2021 年活體 426 例、大愛 110 例 [25]</li></ul></div>
+<p class="refs">[1] EASL. J Hepatol 2025;82:315　[3] AASLD. Hepatology 2023;78:1922　[11] EASL 肝移植指引. J Hepatol 2024　[25] 元氣網、早安健康報導(給付條文請以健保署現行規定為準)</p>
+</section>
+<section id="q-b" class="fl" data-transition="fade">
+<h2>B 類(重覆)</h2>
+<div class="dg"><div class="rowx"><div class="nd n0" style="flex:1"><p class="nt">第一關:可做選擇性栓塞嗎?</p><p class="ns">結節界線清楚、門脈血流保留</p></div><div class="hg"><x-connector style="width:40px"></x-connector></div><div class="nd gray" style="width:400px"><p class="nt">否:轉 C 類</p><p class="ns">瀰漫、浸潤、廣泛雙葉</p></div></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="nd n0 ctr"><p class="nt">是:第二關,腫瘤負荷與肝功能</p><p class="ns">Up-to-7、up-to-11 與 mALBI 分級</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar3"></div><div class="g3"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">Up-to-7 內,mALBI 1–2a</p><p class="ns">TACE,首選超選擇性</p></div><div class="nd amber"><p class="nt">7 到 11 之間或 mALBI 2b</p><p class="ns">MDT:TACE 或直接轉 C 類</p></div><div class="nd gray"><p class="nt">超出 up-to-11</p><p class="ns">轉 C 類</p></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"></div></div><div class="g3"><div class="nd n0" style="grid-column:span 2"><p class="nt">每次 TACE 後評估</p><p class="ns">影像反應、AFP、ALBI 分級有無惡化</p></div><div></div></div><div class="g3"><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"><x-connector style="height:24px"></x-connector></div><div class="cc"></div></div><div class="g3"><div class="nd teal"><p class="nt">有反應</p><p class="ns">續做;降階成功回 A 類</p></div><div class="nd gray"><p class="nt">無反應或肝功能惡化</p><p class="ns">連續 1–2 次即轉 C 類</p></div><div></div></div></div>
+<p class="ptr">佐證見後兩頁</p>
+
+</section>
+<section id="ev-b1" class="ev" data-transition="fade">
+<h2>佐證 B-1:誰適合 TACE</h2>
+<div class="two"><ul class="e"><li><b>EASL:</b>可做選擇性栓塞時(腫瘤小而少、無浸潤外觀、門脈血流保留),TACE 優於全身性治療(等級 4,強建議,共識 96%)[1]</li><li><b>EASL:</b>連續 1–2 次 TACE 無反應且肝功能尚可,應改用其他治療(等級 3,強建議,共識 100%)[1]</li><li><b>EASL 的保留:</b>預後分數不應用來決定栓塞或全身性治療(等級 3,強建議,共識 96%)[1]</li><li><b>BCLC 2026:</b>界線清楚、門脈血流保留、可選擇性插管者做 TACE;瀰漫、浸潤、廣泛雙葉者走全身性治療 [2]</li><li><b>台灣共識第 2 條:</b>超出 up-to-11 或影像型態不良者不適合 TACE(同意度 100%,證據 B)[4]</li></ul><ul class="e"><li><b>APPLE 與 JSH 的 TACE-unsuitable:</b>超出 up-to-7;mALBI 2b;融合多結節型、巨塊或浸潤型、結節外生長型、分化差、肝內播種 [5][6]</li><li><b>Up-to-7 的算法:</b>最大腫瘤直徑(cm)加顆數不超過 7;up-to-11 同理</li><li><b>北榮 531 例 BCLC B:</b>TACE 後急性 ALBI 分級惡化 24.3%,其中 65.9% 轉為慢性惡化 [7]</li><li><b>依腫瘤負荷:</b>up-to-7 內外為 13.9% 與 29.0%;up-to-11 內外為 20.0% 與 36.2% [7]</li><li><b>鑑別力:</b>up-to-11(p=0.007)優於 up-to-7(p=0.146)[7]</li><li><b>栓塞方式:</b>DEB-TACE 與傳統 TACE 等效(等級 2,強建議)[1]</li></ul></div>
+<p class="refs">[1] EASL. J Hepatol 2025;82:315　[2] Reig M. J Hepatol 2026;84:631　[4] Lee IC. Clin Mol Hepatol 2025;31:1213　[5] Kudo M. Liver Cancer 2020;9:245　[6] Kudo M. Liver Cancer 2021;10:181　[7] Chi CT. Cancers 2021;13:4325</p>
+</section>
+<section id="ev-b2" class="ev" data-transition="fade">
+<h2>佐證 B-2:TACE 加藥與替代選項</h2>
+<div class="two"><ul class="e"><li><b>EMERALD-1(616 人):</b>durvalumab 加 bevacizumab 加 TACE,無惡化存活 HR 0.77(0.61–0.98)[12]</li><li><b>EMERALD-1 最終整體存活:</b>29.9 對 33.3 個月,HR 1.10(0.87–1.39),p=0.470 [12]</li><li><b>LEAP-012(480 人):</b>lenvatinib 加 pembrolizumab 加 TACE,無惡化存活 14.6 對 10.0 個月,HR 0.66 [13]</li><li><b>LEAP-012 整體存活:</b>HR 0.98(0.76–1.26),追蹤中位數 44.2 個月 [13]</li><li><b>毒性:</b>LEAP-012 第 3–4 級治療相關不良事件 71% 對 31% [13]</li></ul><ul class="e"><li><b>EASL:</b>大腫瘤負荷的中期患者不應合併 TKI;合併免疫檢查點抑制劑證據不足(等級 2,強建議,共識 82%)[1]</li><li><b>BCLC 2026:</b>多個 TACE 合併試驗的無惡化存活改善未轉化為整體存活效益 [2]</li><li><b>TARE 與體外放療:</b>TACE 不可行或失敗時的合理選項,非第一線 [2]</li><li><b>SIRT:</b>不適合 TACE 的多發中期腫瘤,不優於全身性治療(等級 4,弱建議)[1]</li><li><b>結論:</b>目前證據支持「換成全身性治療」,而非「TACE 再加藥」</li></ul></div>
+<p class="refs">[1] EASL. J Hepatol 2025;82:315　[2] Reig M. J Hepatol 2026;84:631　[12] Sangro B. ESMO GI 2026, abstract 183O　[13] Llovet JM. ESMO 2026, abstract 1678RO</p>
+</section>
+<section id="q-c" class="fl" data-transition="fade">
+<h2>C 類(重覆)</h2>
+<div class="dg"><div class="g3"><div class="nd n0 one"><p class="nt">不適合 TACE 的 BCLC B</p></div><div class="nd n0 one"><p class="nt">TACE 失敗或抗性</p></div><div class="nd n0 one"><p class="nt">BCLC C:血管侵犯或肝外轉移</p></div></div><div class="g3"><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div></div><div class="bar bar3"></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="nd n0 ctr"><p class="nt">有免疫治療的禁忌嗎?</p><p class="ns">自體免疫疾病、器官移植後</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar2"></div><div class="g2"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g2"><div class="nd teal"><p class="nt">沒有:免疫組合治療</p><p class="ns">含 bevacizumab 者先評估靜脈瘤</p></div><div class="nd teal"><p class="nt">有:TKI</p><p class="ns">Lenvatinib 或 sorafenib</p></div></div><div class="g2"><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div></div><div class="bar bar2"></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="nd n0 ctr"><p class="nt">定期評估</p><p class="ns">影像、AFP、肝功能與體能狀態</p></div><div class="cc"><x-connector head="none" style="height:20px"></x-connector></div><div class="bar bar3"></div><div class="g3"><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div><div class="cc"><x-connector style="height:28px"></x-connector></div></div><div class="g3"><div class="nd teal"><p class="nt">反應良好</p><p class="ns">評估轉化,回 A 或 B 類</p></div><div class="nd gray"><p class="nt">腫瘤進展</p><p class="ns">換第二線藥物</p></div><div class="nd amber"><p class="nt">肝功能或體能惡化</p><p class="ns">重新過關卡,轉 D 或 E 類</p></div></div></div>
+<p class="ptr">佐證見下一頁</p>
+
+</section>
+<section id="ev-c" class="ev" data-transition="fade">
+<h2>佐證 C:全身性治療</h2>
+<div class="two"><ul class="e"><li><b>BCLC 2026 第一線:</b>免疫組合優先於 sorafenib,包括 atezolizumab 加 bevacizumab、tremelimumab 加 durvalumab、ipilimumab 加 nivolumab、camrelizumab 加 rivoceranib;各組合不排序 [2]</li><li><b>台灣共識第 3 條:</b>不適合 TACE 的中期 HCC,以全身性治療作為第一線(同意度 95%,證據 C)[4]</li><li><b>REPLACEMENT(第二期,74 人):</b>atezolizumab 加 bevacizumab 用於超出 up-to-7 且未做過 TACE 者,達到無惡化存活主要終點 [14]</li><li><b>TACE 的整體存活基準:</b>歷來約 26–30 個月,作為比較依據 [13]</li></ul><ul class="e"><li><b>ASCO 第二線:</b>durvalumab 加 tremelimumab 之後建議 TKI(證據低,弱建議);第三線限 Child-Pugh A 且體能良好者 [15]</li><li><b>移植後患者:</b>不建議免疫檢查點抑制劑;可用 sorafenib 或 lenvatinib(等級 4,弱建議)[1]</li><li><b>轉化治療:</b>全身性治療降階成功者可考慮切除或移植,宜在前瞻性研究中進行(等級 3,弱建議)[1]</li><li><b>待補:</b>健保給付條件與院內藥品清單尚未查證;自體免疫疾病列為禁忌屬一般臨床原則</li></ul></div>
+<p class="refs">[1] EASL. J Hepatol 2025;82:315　[2] Reig M. J Hepatol 2026;84:631　[4] Lee IC. Clin Mol Hepatol 2025;31:1213　[13] Llovet JM. ESMO 2026　[14] REPLACEMENT 最終分析 2025　[15] ASCO Guideline Update. J Clin Oncol 2024</p>
+</section>
+<section id="q-d" class="fl" data-transition="fade">
+<h2>D 類(重覆)</h2>
+<div class="dg"><div class="rowx"><div class="col"><div class="nd n0 one"><p class="nt">1. 先排除可治癒選項</p></div><p class="cell teal">小腫瘤可 ablation 或移植:歸 A 類</p><p class="cell teal">B7 且可超選擇性栓塞:歸 B 類</p><p class="cell n0">都不可行才進入 D 類</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd n0 one"><p class="nt">2. MDT 確認進入條件</p></div><p class="cell amber">Child-Pugh B7–9,PS 0–2</p><p class="cell amber">無難治性腹水、無明顯肝性腦病變</p><p class="cell amber">已處理可逆因素:抗病毒、戒酒、感染控制</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd n0 one"><p class="nt">3. 治療選擇</p></div><p class="cell amber">以免疫治療為主,單用或組合</p><p class="cell amber">含 bevacizumab 者先評估靜脈瘤</p><p class="cell amber">TKI 在 B8–9 效益有限、毒性常見</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd n0 one"><p class="nt">4. 評估與停藥</p></div><p class="cell n0">6–8 週與 12 週評估影像、AFP、肝功能</p><p class="cell gray">肝功能持續惡化或 PS 3 以上:停藥,轉 E 類</p><p class="cell teal">恢復到 Child-Pugh A:回 A、B、C 重新分類</p></div></div></div>
+<p class="ptr">佐證見下一頁</p>
+
+</section>
+<section id="ev-d" class="ev" data-transition="fade">
+<h2>佐證 D:Child-Pugh B 的全身性治療</h2>
+<div class="two"><ul class="e"><li><b>統合分析(22 篇):</b>Child-Pugh B 699 人對 Child-Pugh A 2,114 人;免疫治療看來安全、有影像反應,但存活較差 [16]</li><li><b>Atezolizumab 加 bevacizumab 統合分析(8 篇):</b>Child-Pugh A 1,071 人、B 225 人;B 組無惡化存活約短 4 個月 [17]</li><li><b>肝失代償:</b>Child-Pugh B 51.16%,Child-Pugh A 27.89%;整體存活 9.83 對 20.20 個月(P=0.0008)[18]</li><li><b>失代償後:</b>41.26% 的患者恢復後續用,存活與未失代償者相近 [18]</li></ul><ul class="e"><li><b>分數愈高愈差:</b>nivolumab 世代中,Child-Pugh 8–9 分的存活比 7 分差 [19]</li><li><b>ASCO:</b>Child-Pugh B 採謹慎態度;Child-Pugh C 不建議全身性治療 [15]</li><li><b>TKI:</b>在 Child-Pugh B8–9 效益有限、毒性常見,可作為無法用免疫治療者的選項 [21]</li><li><b>限制:</b>Child-Pugh B 的資料幾乎全為回溯性;關鍵第三期試驗只收 Child-Pugh A</li><li><b>本院設定:</b>上限 B7–9 為院內決定;「先處理可逆因素」為臨床判斷,非指引條文</li></ul></div>
+<p class="refs">[15] ASCO Guideline Update. J Clin Oncol 2024　[16] Xie E. JAMA Oncol 2023　[17] Liver Cancer 2024;13:235　[18] Clin Gastroenterol Hepatol 2025　[19] Nivolumab in Child-Pugh B HCC. Cancers 2020(PMC7409289)　[21] Decraecker M. J Hepatocell Carcinoma 2026</p>
+</section>
+<section id="q-e" class="fl" data-transition="fade">
+<h2>E 類(重覆)</h2>
+<div class="dg"><div class="rowx"><div class="col"><div class="nd n0 one"><p class="nt">1. 先評估移植</p></div><p class="cell teal">腫瘤在移植標準內、AFP 不超過 1,000:歸 A 類</p><p class="cell n0">非移植候選人才往下</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd amber one"><p class="nt">2. E1 進入條件</p></div><p class="cell amber">患者充分了解後主動要求</p><p class="cell amber">PS 0–2;無難治性腹水、無明顯腦病變</p><p class="cell amber">肝功能惡化部分可歸因於腫瘤</p><p class="cell amber">已處理可逆因素</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd amber one"><p class="nt">3. E1 執行方式</p></div><p class="cell amber">知情同意:中位存活約 4 個月,90 天死亡約四成</p><p class="cell amber">6–8 週與 12 週評估 AFP 與影像</p><p class="cell amber">惡化、嚴重免疫不良反應、PS 3 以上即停</p><p class="cell amber">全例登錄,累積本院資料</p></div><div class="hg top"><x-connector style="width:40px"></x-connector></div><div class="col"><div class="nd gray one"><p class="nt">4. E2 最佳支持療法</p></div><p class="cell gray">PS 3–4、不符合 E1 條件、或患者選擇</p><p class="cell gray">症狀控制為主,緩和照護團隊介入</p><p class="cell gray">E1 停藥後亦轉入</p></div></div></div>
+<p class="ptr">佐證見下一頁</p>
+
+</section>
+<section id="ev-e" class="ev" data-transition="fade">
+<h2>佐證 E:Child-Pugh C 與免疫治療</h2>
+<div class="two"><ul class="e"><li><b>真實世界世代(264 人,第一線免疫治療):</b>中位存活 Child-Pugh A、B、C 為 25.0、13.3、4.2 個月 [20]</li><li><b>早期死亡:</b>Child-Pugh C 的 90 天死亡率 40.7% [20]</li><li><b>撐過 90 天者:</b>疾病控制率接近 Child-Pugh A;作者主張個別化評估,而非一律排除 [20]</li><li><b>Anti-PD-1 單用(61 人,Child-Pugh B 或 C):</b>安全性可接受;Child-Pugh 7 分、無利尿劑難治性腹水、無門靜脈血栓者存活較好 [26]</li></ul><ul class="e"><li><b>指引立場:</b>ASCO 不建議 Child-Pugh C 使用全身性治療 [15];BCLC 2026 以最佳支持療法為核心,持久的再代償並不常見 [2]</li><li><b>為何仍設 E1:</b>資料不足不等於無效;整體平均被早期肝衰竭死亡拉低,無法事先辨識受益者</li><li><b>解讀限制:</b>回溯性、人數少;臨床印象有倖存者偏差</li><li><b>進入條件的依據:</b>腹水與門靜脈血栓有文獻;「肝功能惡化歸因於腫瘤」與「先處理可逆因素」為臨床推論</li><li><b>[20] 只讀到摘要與重點:</b>Child-Pugh C 的實際人數與用藥組成未確認,引用前請對照全文</li></ul></div>
+<p class="refs">[2] Reig M. J Hepatol 2026;84:631　[15] ASCO Guideline Update. J Clin Oncol 2024　[20] ICI outcomes across Child-Pugh A, B, C. 2026(S2468-2942(26)00231-5)　[26] J Clin Oncol 2021;39(15 suppl):e16184</p>
+</section>
+<section id="refs1" class="ev" data-transition="fade">
+<h2>Reference(一)</h2>
+<div class="rl"><p class="rf">[1] EASL Clinical Practice Guidelines on the management of hepatocellular carcinoma. J Hepatol 2025;82:315–374</p><p class="rf">[2] Reig M, et al. BCLC strategy for prognosis prediction and treatment recommendations: The 2026 update. J Hepatol 2026;84:631–654</p><p class="rf">[3] Singal AG, et al. AASLD Practice Guidance on HCC. Hepatology 2023;78:1922–1965</p><p class="rf">[4] Lee IC, et al. Taiwan Liver Cancer Association consensus for intermediate-stage HCC. Clin Mol Hepatol 2025;31:1213–1232</p><p class="rf">[5] Kudo M, et al. APPLE consensus statements. Liver Cancer 2020;9:245–260</p><p class="rf">[6] Kudo M, et al. JSH consensus statements and recommendations 2021 update. Liver Cancer 2021;10:181–223</p><p class="rf">[7] Chi CT, et al. Effect of TACE on ALBI grade in intermediate-stage HCC. Cancers 2021;13:4325</p><p class="rf">[8] Citterio D, et al. Hierarchic interaction of factors associated with liver decompensation. JAMA Surg 2016;151:846–853</p><p class="rf">[9] 原發性肝癌診療指南(2024 年版). 中華肝臟病雜誌 2024;32:581–630</p><p class="rf">[10] Imamura H, et al. Decision tree incorporating indocyanine green test. J Hepatobiliary Pancreat Surg 2005;12:16–22</p><p class="rf">[11] EASL Clinical Practice Guidelines on liver transplantation. J Hepatol 2024</p><p class="rf">[12] Sangro B, et al. EMERALD-1 final overall survival. ESMO GI 2026, abstract 183O</p><p class="rf">[13] Llovet JM, et al. LEAP-012 long-term overall survival. ESMO 2026, abstract 1678RO</p></div>
+</section>
+<section id="refs2" class="ev" data-transition="fade">
+<h2>Reference(二)與查證限制</h2>
+<div class="rl"><p class="rf">[14] Atezolizumab plus bevacizumab for TACE-unsuitable intermediate-stage HCC: final analysis of REPLACEMENT. 2025(PMC12580928)</p><p class="rf">[15] Systemic therapy for advanced HCC: ASCO Guideline Update. J Clin Oncol 2024</p><p class="rf">[16] Xie E, et al. Immune checkpoint inhibitors for Child-Pugh class B advanced HCC: meta-analysis. JAMA Oncol 2023</p><p class="rf">[17] Safety and efficacy of atezolizumab/bevacizumab in HCC with impaired liver function: meta-analysis. Liver Cancer 2024;13:235</p><p class="rf">[18] Atezolizumab-bevacizumab in patients with decompensated liver disease. Clin Gastroenterol Hepatol 2025</p><p class="rf">[19] Nivolumab in Child-Pugh B patients with HCC: real-world cohort. Cancers 2020(PMC7409289)</p><p class="rf">[20] ICI outcomes across Child-Pugh A, B, and C HCC: real-world cohort. 2026(S2468-2942(26)00231-5)</p><p class="rf">[21] Decraecker M, et al. Impact of Child-Pugh B stage for the treatment of advanced HCC. J Hepatocell Carcinoma 2026</p><p class="rf">[22] Bañares J, et al. Refining the Baveno VII criteria for CSPH. J Hepatol 2026;84:543–553</p><p class="rf">[23] ESMO Clinical Practice Guidelines: HCC. Ann Oncol 2010;21(suppl 5):v59–v64</p><p class="rf">[24] EASL Clinical Practice Guidelines: Management of HCC. J Hepatol 2018;69:182–236</p><p class="rf">[25] 元氣網、早安健康報導(健保肝移植給付條件與移植統計)</p><p class="rf">[26] Nivolumab/pembrolizumab in Child-Pugh B/C advanced HCC. J Clin Oncol 2021;39(15 suppl):e16184</p><p class="rf"><b>查證限制:</b>[2][4] 未讀到完整原文;[14][16][17][18][19][20] 的作者或卷期未完整核對;正式引用前請對照原文</p></div>
+</section>
+</div>
+<nav id="nav" aria-label="投影片導覽"><button id="prev" aria-label="上一張">‹</button><span id="pg"></span><button id="next" aria-label="下一張">›</button></nav>
+<script>
+(function(){
+var stage=document.getElementById('stage');
+var ss=[].slice.call(stage.children);
+[].forEach.call(document.querySelectorAll('x-connector'),function(c){c.classList.add(c.style.width?'h':'v')});
+var i=0;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')'}
+function show(n,push){i=Math.max(0,Math.min(ss.length-1,n));ss.forEach(function(s,j){s.classList.toggle('on',j===i)});document.getElementById('pg').textContent=(i+1)+' / '+ss.length;var h='#slide-'+ss[i].id;if(push&&location.hash!==h)history.replaceState(null,'',h)}
+function fromHash(){var id=location.hash.replace(/^#(slide-)?/,'');for(var j=0;j<ss.length;j++)if(ss[j].id===id)return j;var n=parseInt(id,10);return n>0?n-1:0}
+addEventListener('resize',fit);
+addEventListener('hashchange',function(){show(fromHash(),false)});
+addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='ArrowDown'){show(i+1,true);e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){show(i-1,true);e.preventDefault()}else if(k==='Home'){show(0,true)}else if(k==='End'){show(ss.length-1,true)}});
+document.getElementById('prev').onclick=function(){show(i-1,true)};
+document.getElementById('next').onclick=function(){show(i+1,true)};
+fit();show(fromHash(),false);
+})();
+</script>
+</body>
+</html>
