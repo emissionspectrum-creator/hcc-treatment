@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-fixed="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肝癌治療選擇（醫療人員版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinical, serious: a physician walks a patient through the hospital's decision path
+   IDEA the hospital HCC protocol flowchart, each box a door to its own page
+   PICTURE the overview flowchart itself, three liver-function lanes
+   COLOUR night slate ground; teal = routine path, amber = case-by-case, grey = transfer/supportive
+   TYPE Noto Sans TC throughout, large for a clinic screen
+   LAYOUT one view at a time, top bar with 總圖 / 上一層 / 參考資料; lanes stack under 700px */
+:root{color-scheme:dark;--bg:#111A22;--panel:#1A2733;--panel2:#22323F;--ink:#E8EEF2;--dim:#A9B8C4;--line:#5E7387;--teal:#3FB9A6;--tealbg:#0F4A43;--tealink:#D6F5EF;--amber:#E0A93B;--amberbg:#4A3608;--amberink:#FBE8BF;--gray:#8A99A8;--graybg:#2A3440;--grayink:#DCE3EA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:#8FD3E8}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px max(16px,3vw);background:#0C141B;border-bottom:1px solid #2A3A48}
+.bar .nm{font-weight:700;margin-right:auto;font-size:17px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--teal);outline:none}
+.btn.ref{border-color:#4E6B85}
+.btn[hidden]{display:none}
+.view{display:none;padding:clamp(20px,3vw,40px) max(16px,4vw) 64px;max-width:1280px;margin:0 auto}
+.view.on{display:block}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;margin:28px 0 12px}
+.lead{color:var(--dim);margin:0 0 22px;max-width:62em}
+.small{font-size:15px;color:var(--dim)}
+sup a{font-size:13px;text-decoration:none;color:#8FD3E8;margin-left:1px}
+.box{display:block;border:2px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.box b{display:block;font-size:19px;line-height:1.3}
+.box span{display:block;font-size:15px;color:inherit;opacity:.88}
+a.box:hover,a.box:focus-visible{outline:3px solid #fff3;outline-offset:2px}
+a.box b::after{content:" ›";opacity:.7}
+.t{background:var(--tealbg);border-color:var(--teal);color:var(--tealink)}
+.am{background:var(--amberbg);border-color:var(--amber);color:var(--amberink)}
+.gy{background:var(--graybg);border-color:var(--gray);color:var(--grayink)}
+.dn{height:26px;display:flex;justify-content:center;position:relative}
+.dn::before{content:"";width:2px;background:var(--line)}
+.dn::after{content:"";position:absolute;bottom:0;border:7px solid transparent;border-top:9px solid var(--line);border-bottom:0}
+.dn i{position:absolute;left:calc(50% + 10px);top:2px;font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}
+.top{max-width:560px;margin:0 auto;text-align:center}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:6px}
+.lane{display:flex;flex-direction:column}
+.gate{border:2px dashed var(--line);border-radius:12px;padding:10px 14px;text-align:center;background:#0E1820}
+.gate b{display:block;font-size:19px}
+.gate span{font-size:15px;color:var(--dim)}
+.rule{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel);font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:15px;color:var(--dim)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.step{font-weight:700;font-size:18px;margin:18px 0 8px;color:var(--dim)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{border-bottom:1px solid #2E4050;padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:#0C141B;color:var(--dim);font-weight:500;font-size:15px}
+tbody th{font-weight:500;color:var(--dim);white-space:nowrap}
+td.n{white-space:nowrap}
+.wide{min-width:980px}
+.big{font-size:clamp(24px,2.6vw,30px);font-weight:700;color:#fff}
+.tag{display:inline-block;font-size:14px;padding:1px 8px;border-radius:6px;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.y{background:var(--tealbg);color:var(--tealink);border:1px solid var(--teal)}
+.tag.s{background:var(--amberbg);color:var(--amberink);border:1px solid var(--amber)}
+.tag.x{background:var(--graybg);color:var(--grayink);border:1px solid var(--gray)}
+.note{border-left:4px solid var(--amber);background:#1E1A10;padding:10px 14px;border-radius:0 10px 10px 0;margin:16px 0}
+.fig{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0 18px}
+.stat{flex:1 1 220px;background:var(--panel);border:1px solid #2E4050;border-radius:12px;padding:14px 16px}
+.stat .v{font-size:clamp(30px,3.4vw,40px);font-weight:700;line-height:1.1}
+.stat .k{color:var(--dim);font-size:15px}
+ul.c{margin:6px 0 0;padding-left:1.2em}
+ul.c li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+ol.refs{padding-left:1.6em}
+ol.refs li{margin:10px 0;font-size:16px}
+ol.refs .use{display:block;color:var(--dim);font-size:15px}
+.chk{color:var(--amber);font-size:14px}
+@media(max-width:760px){.lanes,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}.lane{border-top:1px solid #2A3A48;padding-top:12px}body{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:f .18s ease-out}@keyframes f{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="頁面導覽">
+<span class="nm" id="nm">肝癌治療選擇（醫療人員版）</span>
+<a class="btn" href="#home" id="bHome">總圖</a>
+<a class="btn" href="#home" id="bUp">上一層</a>
+<a class="btn ref" href="#home" id="bRef">參考資料</a>
+</nav>
+
+<!-- ============ 總圖 ============ -->
+<section class="view" id="home" data-t="總圖" data-up="">
+<h1>肝癌治療的臨床決策路徑</h1>
+<p class="lead">先依肝功能（Child-Pugh）與體能狀態（PS）分成三條路，再依腫瘤條件決定治療。點方框可看該類的說明。</p>
+<div class="top">
+<div class="gate"><b>新診斷或復發的肝細胞癌</b></div>
+<div class="dn"></div>
+<div class="gate"><b>患者關卡</b><span>肝功能、體能狀態、是否可移植</span></div>
+<div class="dn"></div>
+</div>
+<div class="lanes">
+<div class="lane">
+<div class="gate"><b>Child-Pugh A</b><span>PS 0–2</span></div>
+<div class="dn"></div>
+<a class="box t" href="#a-flow"><b>A 治癒性治療</b><span>電燒、切除、肝臟移植</span></a>
+<div class="dn"><i>不適合或失敗</i></div>
+<a class="box t" href="#b"><b>B 經導管動脈栓塞（TACE）</b><span>腫瘤界線清楚，可選擇性栓塞</span></a>
+<div class="dn"><i>不適合或失敗</i></div>
+<a class="box t" href="#c-flow"><b>C 全身性藥物治療</b><span>標靶、免疫治療</span></a>
+</div>
+<div class="lane">
+<div class="gate"><b>Child-Pugh B7–9</b><span>PS 0–2</span></div>
+<div class="dn"></div>
+<div class="gate"><b>先評估 A、B 類</b><span>小腫瘤仍可電燒或移植，B7 可考慮栓塞</span></div>
+<div class="dn"><i>都不可行</i></div>
+<a class="box am" href="#d"><b>D 有條件的全身性治療</b><span>團隊個別討論，先定停藥條件</span></a>
+</div>
+<div class="lane">
+<div class="gate"><b>Child-Pugh C 或 PS 3–4</b><span>肝功能末期或體能差</span></div>
+<div class="dn"></div>
+<div class="gate"><b>先評估肝臟移植</b><span>可移植者歸 A 類</span></div>
+<div class="dn"><i>不能移植</i></div>
+<a class="box am" href="#e1"><b>E1 選擇性免疫治療試行</b><span>PS 0–2，符合條件，需登錄</span></a>
+<div class="dn"><i>不符合條件</i></div>
+<a class="box gy" href="#e2"><b>E2 最佳支持療法</b><span>PS 3–4 或不符合 E1</span></a>
+</div>
+</div>
+<div class="rule"><b>貫穿各類的原則</b>：隨時可以選擇不積極治療；緩和照護可從 C、D 類開始，與治療並行；肝功能改變時，重新走一次這張圖。</div>
+<div class="legend"><span><i style="background:var(--teal)"></i>常規路徑</span><span><i style="background:var(--amber)"></i>個別討論，證據有限</span><span><i style="background:var(--gray)"></i>支持療法</span></div>
+</section>
+
+<!-- ============ A 分流 ============ -->
+<section class="view" id="a-flow" data-t="A 治癒性治療" data-up="home">
+<h1>A 類：治癒性治療怎麼選</h1>
+<p class="lead">先看肝臟撐不撐得住，再看腫瘤的大小和顆數。<sup><a href="#ref-a-flow">[1–3]</a></sup></p>
+<div class="step">第一問：肝臟狀態</div>
+<div class="grid3">
+<div class="box t"><b>代償良好，無門脈高壓</b><span>進入第二問，三種治療都可考慮</span></div>
+<div class="box t"><b>有門脈高壓，或 Child-Pugh B7–9</b><span>不做大範圍切除；以電燒為優先，或微創小切除、評估移植</span></div>
+<div class="box t"><b>肝功能失代償</b><span>腫瘤在移植標準內：評估肝臟移植（AFP 不超過 1,000）</span></div>
+</div>
+<div class="step">第二問：腫瘤條件（肝臟代償良好者）</div>
+<div class="grid4">
+<div class="box t"><b>單顆，小於 2 公分</b><span>電燒或切除，兩者效果相當</span></div>
+<div class="box am"><b>單顆，2–4 公分</b><span>切除或電燒，依位置與團隊討論</span></div>
+<div class="box t"><b>單顆，大於 4 公分</b><span>切除；不能切則評估移植</span></div>
+<div class="box t"><b>2–3 顆，每顆 3 公分內</b><span>可移植者優先移植，否則電燒</span></div>
+</div>
+<div class="step">例外與出口</div>
+<div class="grid3">
+<div class="box gy"><b>切除後復發，仍在移植標準內</b><span>肝臟移植為首選</span></div>
+<div class="box gy"><b>超出移植標準，但可縮小</b><span>先走 B 類降階，成功後回 A 類評估移植</span></div>
+<div class="box gy"><b>三種治療都不可行</b><span>轉 B 類</span></div>
+</div>
+<div class="links"><a class="btn" href="#a-compare">三種治療的效果比較 ›</a></div>
+</section>
+
+<!-- ============ A 比較 ============ -->
+<section class="view" id="a-compare" data-t="A 效果比較" data-up="a-flow">
+<h1>電燒、切除、移植的長期效果</h1>
+<p class="lead">五年存活率：治療後五年仍存活的比例。五年復發率：五年內肝臟又長出腫瘤的比例。</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th>電燒（RFA／微波）</th><th>切除</th><th>肝臟移植（Milan 標準內）</th></tr></thead>
+<tbody>
+<tr><th>五年存活率</th><td><span class="big">約 60%</span><sup><a href="#ref-a-compare">[1]</a></sup></td><td><span class="big">約 75%</span><sup><a href="#ref-a-compare">[3]</a></sup><br><span class="small">腫瘤大於 5 公分約 43%<sup><a href="#ref-a-compare">[4]</a></sup></span></td><td><span class="big">約 75%</span><sup><a href="#ref-a-compare">[6]</a></sup></td></tr>
+<tr><th>五年復發率</th><td><span class="big">約 70%</span><sup><a href="#ref-a-compare">[2]</a></sup></td><td><span class="big">超過 70%</span><sup><a href="#ref-a-compare">[5]</a></sup></td><td><span class="big">約 8%</span><sup><a href="#ref-a-compare">[6]</a></sup></td></tr>
+</tbody></table></div>
+<p class="small">各治療的病人條件不同，數字不能直接比較。微波與電燒（RFA）效果相近。<sup><a href="#ref-a-compare">[7]</a></sup></p>
+</section>
+
+<!-- ============ B ============ -->
+<section class="view" id="b" data-t="B TACE" data-up="home">
+<h1>B 類：經導管動脈栓塞（TACE）</h1>
+<p class="lead">由鼠蹊部動脈放導管到肝臟，把藥物和栓塞物打進供應腫瘤的血管。適合的人要通過兩道篩選。</p>
+<div class="fig"><div class="stat"><div class="v">約 26–30 個月</div><div class="k">中位存活（近年研究）<sup><a href="#ref-b">[1,2]</a></sup></div></div></div>
+<div class="step">第一關：可以做選擇性栓塞嗎？<sup><a href="#ref-b">[3,4]</a></sup></div>
+<div class="grid2">
+<div class="box t"><b>可以</b><span>腫瘤界線清楚、門靜脈血流保留 → 進入第二關</span></div>
+<div class="box gy"><b>不行：轉 C 類</b><span>瀰漫、浸潤型，或兩葉廣泛分布</span></div>
+</div>
+<div class="step">第二關：腫瘤負荷與肝功能<sup><a href="#ref-b">[4–6]</a></sup></div>
+<div class="grid3">
+<div class="box t"><b>Up-to-7 以內，mALBI 1–2a</b><span>做 TACE，優先超選擇性栓塞</span></div>
+<div class="box am"><b>Up-to-7 到 11 之間，或 mALBI 2b</b><span>團隊討論：TACE 或直接轉 C 類</span></div>
+<div class="box gy"><b>超出 up-to-11</b><span>轉 C 類</span></div>
+</div>
+<p class="small">Up-to-7：最大腫瘤直徑（公分）加上顆數不超過 7；up-to-11 依此類推。</p>
+<div class="step">每次 TACE 後重新評估<sup><a href="#ref-b">[3]</a></sup></div>
+<div class="grid2">
+<div class="box t"><b>有反應</b><span>繼續；腫瘤縮小到移植標準內，可回 A 類</span></div>
+<div class="box gy"><b>連續 1–2 次沒反應，或肝功能變差</b><span>轉 C 類全身性藥物治療</span></div>
+</div>
+</section>
+
+<!-- ============ C 流程 ============ -->
+<section class="view" id="c-flow" data-t="C 全身性藥物" data-up="home">
+<h1>C 類：全身性藥物治療</h1>
+<p class="lead">適用於三種情況：不適合栓塞、栓塞效果不好、腫瘤已侵犯大血管或轉移到肝外。<sup><a href="#ref-c-flow">[1,2]</a></sup></p>
+<div class="grid3">
+<div class="box">不適合 TACE 的 B 期</div>
+<div class="box">TACE 失敗<span>12 個月內做了 3 次以上</span></div>
+<div class="box">C 期<span>大血管侵犯或肝外轉移</span></div>
+</div>
+<div class="dn"></div>
+<div class="gate" style="max-width:620px;margin:0 auto"><b>有不能用免疫治療的情況嗎？</b><span>例如自體免疫疾病、器官移植後</span></div>
+<div class="dn"></div>
+<div class="grid2">
+<a class="box t" href="#c-first"><b>沒有：免疫組合治療</b><span>含 bevacizumab 者，開始前需先做胃鏡<sup>[3]</sup></span></a>
+<a class="box t" href="#c-first"><b>有：口服標靶藥物</b><span>Sorafenib 或 lenvatinib</span></a>
+</div>
+<div class="dn"></div>
+<a class="box" href="#c-follow" style="max-width:620px;margin:0 auto"><b>每 3 個月評估</b><span>電腦斷層或磁振造影、胎兒蛋白、肝功能、體能狀態</span></a>
+<div class="dn"></div>
+<div class="grid3">
+<div class="box t"><b>反應良好</b><span>有機會再開刀、電燒或栓塞（回 A、B 類）</span></div>
+<a class="box gy" href="#c-second"><b>腫瘤進展</b><span>換第二線藥物</span></a>
+<a class="box am" href="#home"><b>肝功能或體能變差</b><span>重新走一次總圖（D 或 E 類）</span></a>
+</div>
+<div class="links"><a class="btn" href="#c-read">這些數字怎麼讀</a><a class="btn" href="#c-first">第一線藥物比較 ›</a><a class="btn" href="#c-follow">追蹤與健保續用 ›</a><a class="btn" href="#c-second">第二線藥物 ›</a></div>
+</section>
+
+<!-- ============ 數字怎麼讀 ============ -->
+<section class="view" id="c-read" data-t="數字怎麼讀" data-up="c-flow">
+<h1>這些數字怎麼讀</h1>
+<div class="grid2">
+<div class="box"><b>中位存活</b><span>參加研究的病人中，一半活得比這個時間久，一半比較短。不是「只能活這麼久」。</span></div>
+<div class="box"><b>腫瘤縮小率</b><span>治療後，腫瘤明顯縮小或消失的病人比例。</span></div>
+<div class="box"><b>五年存活率</b><span>治療後五年仍存活的比例。</span></div>
+<div class="box"><b>五年復發率</b><span>治療後五年內，肝臟又出現腫瘤的比例。</span></div>
+</div>
+<div class="note">各藥物的數字來自不同的臨床試驗，病人條件不同，不能直接互相比較；也不代表您個人的結果。<sup><a href="#ref-c-read">[1]</a></sup></div>
+</section>
+
+<!-- ============ 第一線 ============ -->
+<section class="view" id="c-first" data-t="第一線藥物" data-up="c-flow">
+<h1>第一線藥物比較</h1>
+<p class="lead">沒有免疫治療禁忌者，優先考慮免疫組合。健保第一線四種只能選一種，選定後不能互換。<sup><a href="#ref-c-first">[7,8]</a></sup></p>
+<div class="scroll"><table class="wide">
+<thead><tr><th></th><th>Sorafenib<br>蕾莎瓦</th><th>Lenvatinib<br>樂衛瑪</th><th>Atezolizumab＋Bevacizumab<br>癌自禦＋癌思停</th><th>Durvalumab＋Tremelimumab<br>抑癌寧＋抑佳妥</th><th>Nivolumab＋Ipilimumab<br>保疾伏＋益伏</th></tr></thead>
+<tbody>
+<tr><th>種類</th><td>口服標靶</td><td>口服標靶</td><td>免疫＋抗血管新生，靜脈注射</td><td>雙免疫，靜脈注射</td><td>雙免疫，靜脈注射</td></tr>
+<tr><th>用法</th><td>每天兩次</td><td>每天一次</td><td>每 3 週一次</td><td>第一次兩藥合打，之後每 4 週</td><td>前 4 次每 3 週，之後每 4 週</td></tr>
+<tr><th>中位存活</th><td class="n">10.7 個月<sup><a href="#ref-c-first">[1]</a></sup></td><td class="n">13.6 個月<sup><a href="#ref-c-first">[2]</a></sup></td><td class="n">19.2 個月<sup><a href="#ref-c-first">[3]</a></sup></td><td class="n">16.4 個月<sup><a href="#ref-c-first">[4]</a></sup></td><td class="n">23.7 個月<sup><a href="#ref-c-first">[5]</a></sup></td></tr>
+<tr><th>腫瘤縮小率</th><td class="n">2%</td><td class="n">19%</td><td class="n">30%</td><td class="n">20%</td><td class="n">36%<sup><a href="#ref-c-first">[6]</a></sup></td></tr>
+<tr><th>健保</th><td><span class="tag y">健保</span></td><td><span class="tag y">健保</span></td><td><span class="tag y">健保</span></td><td><span class="tag y">健保</span></td><td><span class="tag s">自費</span></td></tr>
+<tr><th>自費估計<br><span class="small">以 60 公斤估算</span></th><td>每月約 12.8 萬</td><td>每月約 7.3–10.9 萬</td><td>每 3 週約 23 萬</td><td>第一次約 60.5 萬<br>之後每 4 週約 17.6 萬</td><td>前 4 次每次約 53.6 萬<br>之後每 4 週約 23.2 萬</td></tr>
+<tr><th>第二線是否有健保</th><td><span class="tag y">有</span></td><td><span class="tag x">無</span></td><td><span class="tag x">無</span></td><td><span class="tag x">無</span></td><td><span class="tag x">無</span></td></tr>
+<tr><th>健保續用條件</th><td>沒惡化（包括維持穩定）可繼續</td><td>沒惡化（包括維持穩定）可繼續</td><td>腫瘤需縮小才能長期使用；只維持穩定，約半年後停止</td><td>腫瘤需縮小才能長期使用；只維持穩定，約半年後停止</td><td>自費，無健保限制</td></tr>
+</tbody></table></div>
+<p class="small">健保第一線限 Child-Pugh A，且需有肝外轉移、大血管侵犯，或 12 個月內 3 次以上局部治療失敗。<sup><a href="#ref-c-first">[7]</a></sup> 含 bevacizumab 的治療，開始前需先做胃鏡，處理靜脈瘤出血風險。<sup><a href="#ref-c-first">[7]</a></sup> Nivolumab＋Ipilimumab 依 CheckMate-9DW 第一線劑量估算。各研究條件不同，數字不能直接比較。</p>
+<div class="links"><a class="btn" href="#cost">單價與計算方法 ›</a><a class="btn" href="#c-follow">追蹤與健保續用 ›</a></div>
+</section>
+
+<!-- ============ 追蹤 ============ -->
+<section class="view" id="c-follow" data-t="追蹤與續用" data-up="c-flow">
+<h1>治療中的追蹤與健保續用</h1>
+<p class="lead">每 3 個月做一次電腦斷層或磁振造影，送健保審查，決定能不能繼續用。<sup><a href="#ref-c-follow">[1,2]</a></sup></p>
+<div class="scroll"><table>
+<thead><tr><th>評估結果</th><th>口服標靶（sorafenib、lenvatinib）</th><th>免疫組合</th></tr></thead>
+<tbody>
+<tr><th>腫瘤縮小</th><td>繼續</td><td>繼續</td></tr>
+<tr><th>維持穩定</th><td>繼續</td><td>再用 12 週；連續兩次穩定即停止（約半年）</td></tr>
+<tr><th>腫瘤惡化</th><td>停止，換第二線</td><td>停止，換第二線</td></tr>
+</tbody></table></div>
+<div class="grid3" style="margin-top:20px">
+<div class="box t"><b>反應良好</b><span>評估能否再開刀、電燒或栓塞</span></div>
+<div class="box gy"><b>健保停止後</b><span>可自費繼續原藥，或換第二線</span></div>
+<a class="box am" href="#home"><b>肝功能或體能變差</b><span>重新走一次總圖</span></a>
+</div>
+</section>
+
+<!-- ============ 第二線 ============ -->
+<section class="view" id="c-second" data-t="第二線藥物" data-up="c-flow">
+<h1>第二線藥物</h1>
+<p class="lead">第一線用了什麼，決定第二線還有沒有健保。<sup><a href="#ref-c-second">[8–10]</a></sup></p>
+<div class="scroll"><table>
+<thead><tr><th>第一線（健保）</th><th>第二線健保</th></tr></thead>
+<tbody>
+<tr><th>Sorafenib</th><td>Regorafenib，或 ramucirumab（限 AFP ≥400、Child-Pugh A），兩者擇一，失敗後不可互換</td></tr>
+<tr><th>Lenvatinib</th><td><span class="tag x">無</span>全部自費</td></tr>
+<tr><th>Atezolizumab＋Bevacizumab</th><td><span class="tag x">無</span>全部自費</td></tr>
+<tr><th>Durvalumab＋Tremelimumab</th><td><span class="tag x">無</span>全部自費</td></tr>
+</tbody></table></div>
+<h2>第二線選項</h2>
+<div class="scroll"><table>
+<thead><tr><th>藥物</th><th>中位存活</th><th>健保／自費估計（以 60 公斤估算）</th></tr></thead>
+<tbody>
+<tr><th>Regorafenib 癌瑞格</th><td class="n">約 10.6 個月<sup><a href="#ref-c-second">[1]</a></sup></td><td><span class="tag y">健保</span>限 sorafenib 後；沒惡化（包括維持穩定）可繼續<br><span class="tag s">自費</span>每 4 週約 8.7 萬</td></tr>
+<tr><th>Ramucirumab 欣銳擇</th><td class="n">約 8.5 個月<sup><a href="#ref-c-second">[2]</a></sup></td><td><span class="tag y">健保</span>限 sorafenib 後、AFP ≥400、Child-Pugh A；沒惡化（包括維持穩定）可繼續<br><span class="tag s">自費</span>每 2 週約 5.1 萬</td></tr>
+<tr><th>Cabozantinib 癌必定</th><td class="n">約 10.2 個月<sup><a href="#ref-c-second">[3]</a></sup></td><td><span class="tag s">自費</span>每月約 14.5 萬</td></tr>
+<tr><th>Pembrolizumab 吉舒達</th><td class="n">約 14.6 個月<sup><a href="#ref-c-second">[4]</a></sup></td><td><span class="tag s">自費</span>每 3 週約 11.8 萬</td></tr>
+<tr><th>Nivolumab 保疾伏</th><td>12 個月存活率約 60%<br><span class="small">單組研究</span><sup><a href="#ref-c-second">[5]</a></sup></td><td><span class="tag s">自費</span>每 2 週約 9.3 萬</td></tr>
+<tr><th>Nivolumab＋Ipilimumab</th><td class="n">約 22.8 個月<sup><a href="#ref-c-second">[6]</a></sup></td><td><span class="tag s">自費</span>前 4 次每 3 週約 53.6 萬，之後每 2 週約 12.1 萬</td></tr>
+<tr><th>Lenvatinib（免疫組合後）</th><td class="n">約 11.9 個月<sup><a href="#ref-c-second">[7]</a></sup></td><td><span class="tag s">自費</span>每月約 7.3–10.9 萬</td></tr>
+</tbody></table></div>
+<p class="small">多數研究的病人第一線用的是 sorafenib，各研究條件不同，數字不能直接比較。Nivolumab 自 2020 年 4 月起健保停止受理肝癌新申請；pembrolizumab 未給付肝癌。<sup><a href="#ref-c-second">[10]</a></sup></p>
+<div class="links"><a class="btn" href="#cost">單價與計算方法 ›</a></div>
+</section>
+
+<!-- ============ D ============ -->
+<section class="view" id="d" data-t="D 有條件的全身性治療" data-up="home">
+<h1>D 類：有條件的全身性治療</h1>
+<p class="lead">對象：Child-Pugh B7–9、PS 0–2，且電燒、移植、栓塞都不可行。由團隊個別討論決定。<sup><a href="#ref-d">[1]</a></sup></p>
+<div class="fig">
+<div class="stat"><div class="v">約 9.8 個月</div><div class="k">Child-Pugh B 使用 atezolizumab＋bevacizumab 的中位存活<sup><a href="#ref-d">[2]</a></sup></div></div></div>
+<div class="grid2">
+<div class="box am"><b>進入條件</b><span>沒有難治性腹水、沒有明顯肝性腦病變；已處理可逆因素，例如 B 肝抗病毒、戒酒、控制感染</span></div>
+<div class="box am"><b>治療選擇</b><span>以免疫治療為主，單用或組合；含 bevacizumab 者先做胃鏡；口服標靶在 B8–9 效益有限、副作用多<sup><a href="#ref-d">[3,4]</a></sup></span></div>
+<div class="box"><b>評估與停藥</b><span>第 6–8 週與第 12 週評估影像、胎兒蛋白、肝功能；肝功能持續變差或 PS 3 以上即停藥，轉 E 類</span></div>
+<div class="box t"><b>肝功能恢復到 Child-Pugh A</b><span>回總圖重新分類</span></div>
+</div>
+<p class="small"><span class="tag s">自費</span>健保第一線限 Child-Pugh A，此類多需自費，金額可參考第一線藥物比較。數字來自回溯性研究，證據等級低於第三期臨床試驗。</p>
+<div class="links"><a class="btn" href="#d-drugs">自費藥物及費用 ›</a></div>
+</section>
+
+<!-- ============ D 自費藥物 ============ -->
+<section class="view" id="d-drugs" data-t="D 自費藥物及費用" data-up="d">
+<h1>D 類：自費藥物比較</h1>
+<p class="lead">健保第一線藥物限 Child-Pugh A，Child-Pugh B 使用以下藥物都需要自費。<sup><a href="#ref-d-drugs">[1]</a></sup></p>
+<div class="scroll"><table class="wide">
+<thead><tr><th></th><th>Sorafenib<br>蕾莎瓦</th><th>Lenvatinib<br>樂衛瑪</th><th>Atezolizumab＋Bevacizumab<br>癌自禦＋癌思停</th><th>Durvalumab＋Tremelimumab<br>抑癌寧＋抑佳妥</th><th>Nivolumab＋Ipilimumab<br>保疾伏＋益伏</th><th>Nivolumab<br>保疾伏（單用）</th></tr></thead>
+<tbody>
+<tr><th>種類</th><td>口服標靶</td><td>口服標靶</td><td>免疫＋抗血管新生，靜脈注射</td><td>雙免疫，靜脈注射</td><td>雙免疫，靜脈注射</td><td>免疫，靜脈注射</td></tr>
+<tr><th>用法</th><td>每天兩次</td><td>每天一次</td><td>每 3 週一次；開始前需先做胃鏡</td><td>第一次兩藥合打，之後每 4 週</td><td>前 4 次每 3 週，之後每 4 週</td><td>每 2 週一次</td></tr>
+<tr><th>自費估計<br><span class="small">以 60 公斤估算</span></th><td>每月約 12.8 萬</td><td>每月約 7.3–10.9 萬</td><td>每 3 週約 23 萬</td><td>第一次約 60.5 萬<br>之後每 4 週約 17.6 萬</td><td>前 4 次每次約 53.6 萬<br>之後每 4 週約 23.2 萬</td><td>每 2 週約 9.3 萬</td></tr>
+</tbody></table></div>
+<div class="note"><b>相關醫學研究資料不多。</b>上述藥物的大型臨床試驗都只收 Child-Pugh A 的病人，Child-Pugh B 的資料幾乎都來自回溯性研究，目前已知：
+<ul class="c">
+<li>Atezolizumab＋Bevacizumab：義大利、法國多中心研究，Child-Pugh B 中位存活 9.83 個月<sup><a href="#ref-d-drugs">[2]</a></sup>；韓國研究，Child-Pugh B 中位存活 7.7 個月<sup><a href="#ref-d-drugs">[3]</a></sup></li>
+<li>免疫治療（atezolizumab＋bevacizumab 或 nivolumab）對比只做支持療法：中位存活 7.5 對 4.0 個月<sup><a href="#ref-d-drugs">[4]</a></sup></li>
+<li>免疫治療統合分析（22 篇研究，Child-Pugh B 699 人）：看來安全、有腫瘤反應，但存活比 Child-Pugh A 差<sup><a href="#ref-d-drugs">[5]</a></sup></li>
+<li>Nivolumab：Child-Pugh B 中位存活 11.3 週；其中 B8–9 為 7.4 週，B7 為 15.3 週<sup><a href="#ref-d-drugs">[6]</a></sup></li>
+<li>Sorafenib、lenvatinib、durvalumab＋tremelimumab、nivolumab＋ipilimumab：Child-Pugh B 的存活數據更少<sup><a href="#ref-d-drugs">[7,8]</a></sup></li>
+</ul></div>
+<p class="small">Nivolumab＋Ipilimumab 依 CheckMate-9DW 第一線劑量估算；Nivolumab 單用以 3 mg/kg 估算。</p>
+<div class="links"><a class="btn" href="#cost">單價與計算方法 ›</a></div>
+</section>
+
+<!-- ============ E1 ============ -->
+<section class="view" id="e1" data-t="E1 選擇性免疫治療試行" data-up="home">
+<h1>E1：選擇性免疫治療試行</h1>
+<p class="lead">對象：Child-Pugh C、PS 0–2，且不能接受肝臟移植。這是例外路徑，需團隊討論、充分說明並登錄。<sup><a href="#ref-e1">[1]</a></sup></p>
+<div class="fig">
+<div class="stat"><div class="v">約 4.2 個月</div><div class="k">Child-Pugh C 使用免疫治療的中位存活<sup><a href="#ref-e1">[2]</a></sup></div></div>
+<div class="stat"><div class="v">約四成</div><div class="k">90 天內死亡的比例（40.7%）<sup><a href="#ref-e1">[2]</a></sup></div></div>
+<div class="stat"><div class="v">接近 A 級</div><div class="k">撐過 90 天者的疾病控制率，與 Child-Pugh A 相近<sup><a href="#ref-e1">[2]</a></sup></div></div>
+</div>
+<div class="grid2">
+<div class="box am"><b>進入條件（全部符合）</b><span>病人充分了解後主動要求；沒有難治性腹水、沒有明顯肝性腦病變；肝功能變差部分來自腫瘤本身；已處理可逆因素<sup><a href="#ref-e1">[3]</a></sup></span></div>
+<div class="box am"><b>評估與停藥</b><span>第 6–8 週與第 12 週評估胎兒蛋白與影像；腫瘤惡化、嚴重免疫副作用、PS 降到 3 以上即停藥</span></div>
+</div>
+<div class="note">有一部分人可以得到長期控制，但目前無法事先知道是誰。緩和照護全程同時進行，不是二選一。</div>
+<p class="small"><span class="tag s">自費</span>數字來自少數回溯性研究，資料有限。</p>
+</section>
+
+<!-- ============ E2 ============ -->
+<section class="view" id="e2" data-t="E2 最佳支持療法" data-up="home">
+<h1>E2：最佳支持療法</h1>
+<p class="lead">對象：PS 3–4、不符合 E1 條件，或病人自己選擇不積極治療。</p>
+<div class="fig"><div class="stat"><div class="v">約 3 個月</div><div class="k">此階段（BCLC D 期）的中位存活：中位數約 3 個月，很多人落在 1 到 6 個月之間<sup><a href="#ref-e2">[1–5]</a></sup></div></div></div>
+<div class="grid2">
+<div class="box gy"><b>支持療法做什麼</b><span>控制疼痛、腹水、黃疸等症狀，維持生活品質</span></div>
+<div class="box gy"><b>原則</b><span>隨時可以選擇不積極治療；緩和照護可從 C、D 類就開始，與治療並行，不是二選一</span></div>
+</div>
+</section>
+
+<!-- ============ 費用明細 ============ -->
+<section class="view" id="cost" data-t="單價與計算" data-up="c-first">
+<h1>自費單價與計算方法</h1>
+<p class="lead">價格來源：本院藥劑部，2026 年 12 月。依體重計算的藥以 60 公斤估算；注射劑整支計價，不分瓶共用。</p>
+<h2>單價</h2>
+<div class="scroll"><table>
+<thead><tr><th>藥品</th><th>規格</th><th>單價（元）</th></tr></thead>
+<tbody id="priceRows"></tbody></table></div>
+<h2>計算方法</h2>
+<div class="scroll"><table>
+<thead><tr><th>處方</th><th>劑量與用量</th><th>估計費用（元）</th></tr></thead>
+<tbody id="calcRows"></tbody></table></div>
+</section>
+
+<div id="refViews"></div>
+
+<script>
+{
+const pm=t=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(t);
+const NHI_ICI='https://www.nhi.gov.tw/ch/dl-81587-7a7d9d848afb48099e3873c53bed2c43-1.pdf';
+const NHI_TKI='https://www.tsim.org.tw/ehc-tsim/s/w/AHnews/article/9002a258bfb2457b8058653bf3314b4d';
+const R={
+home:[['本院 HCC 治療 protocol（草案），2026 年 11 月','','分類架構、各類進入條件'],['BCLC 2022 update：Reig M, et al. J Hepatol 2022;76:681–693','https://pmc.ncbi.nlm.nih.gov/articles/PMC8866082/','分期與治療策略'],['EASL Clinical Practice Guidelines on HCC. J Hepatol 2025;82:315–374','https://easlcampus.eu/sites/default/files/2025-02/EASL_CPG_Management_HCC.pdf','治療適應症']],
+'a-flow':[['EASL Clinical Practice Guidelines on HCC. J Hepatol 2025;82:315–374','https://easlcampus.eu/sites/default/files/2025-02/EASL_CPG_Management_HCC.pdf','切除、電燒、移植的適應症；AFP 1,000 上限'],['AASLD Practice Guidance on HCC：Singal AG, et al. Hepatology 2023;78:1922–1965',pm('Singal AASLD practice guidance hepatocellular carcinoma 2023'),'門脈高壓或失代償者優先移植'],['BCLC 2022 update：Reig M, et al. J Hepatol 2022;76:681–693','https://pmc.ncbi.nlm.nih.gov/articles/PMC8866082/','單顆小腫瘤以熱消融為切除的替代']],
+'a-compare':[['Shiina S, et al. RFA for HCC: 10-year outcome and prognostic factors. Am J Gastroenterol 2012;107:569–577','https://pubmed.ncbi.nlm.nih.gov/22158026/','電燒五年存活率 60.2%'],['Yoon et al. RFA of HCC as first-line treatment: long-term results. Radiology 2014;270:900–909','https://pubs.rsna.org/doi/abs/10.1148/radiol.13130940','五年無復發存活 25.9%；含死亡，推算復發約 70%'],['Outcomes and recurrence patterns following curative hepatectomy for HCC with different CNLC staging','https://pmc.ncbi.nlm.nih.gov/articles/PMC8899998','早期（CNLC Ia）切除五年存活 77.4%'],['Hepatic resection for large (>5 cm) HCC. HPB 2016;18:943–949','https://pmc.ncbi.nlm.nih.gov/articles/PMC5094476','大於 5 公分切除五年存活 43%'],['Gou H, et al. RFA vs TACE for recurrent HCC: meta-analysis（引言）','https://pmc.ncbi.nlm.nih.gov/articles/PMC8969051','切緣乾淨的切除，五年復發率仍超過 70%（轉引）'],['Shimamura T, et al. 日本活體肝臟移植 965 例（5-5-500 rule）. Transplantation 2019',pm('Shimamura 5-5-500 rule living donor liver transplantation hepatocellular carcinoma'),'Milan 內五年存活 75.3%、復發 7.5%'],['EASL Clinical Practice Guidelines on HCC. J Hepatol 2025;82:315–374','https://easlcampus.eu/sites/default/files/2025-02/EASL_CPG_Management_HCC.pdf','RFA 與微波沒有優劣']],
+b:[['LEAP-012：Kudo M, et al. Lancet 2025','https://pubmed.ncbi.nlm.nih.gov/39798578/','單做 TACE 組的結果'],['LEAP-012 研究報告（ESMO 2024），ASCO Post','https://ascopost.com/issues/december-10-2024-supplement-conference-highlights-esmo-2024/leap-012-combination-of-therapies-extends-progression-free-survival-in-intermediate-stage-hepatocellular-carcinoma/','近年單做 TACE 中位存活 26–30 個月'],['EASL Clinical Practice Guidelines on HCC. J Hepatol 2025;82:315–374','https://easlcampus.eu/sites/default/files/2025-02/EASL_CPG_Management_HCC.pdf','選擇性栓塞條件；連續 1–2 次無反應應換治療'],['台灣肝癌醫學會中期肝癌共識：Lee IC, et al. Clin Mol Hepatol 2025;31:1213–1232',pm('Taiwan Liver Cancer Association consensus intermediate-stage hepatocellular carcinoma 2025'),'超出 up-to-11 或影像型態不良者不適合 TACE'],['APPLE consensus：Kudo M, et al. Liver Cancer 2020;9:245–260',pm('Kudo APPLE consensus TACE unsuitable Liver Cancer 2020'),'TACE-unsuitable：超出 up-to-7、mALBI 2b'],['Chi CT, et al. TACE 對 ALBI 分級的影響. Cancers 2021;13:4325',pm('Chi ALBI grade TACE intermediate-stage hepatocellular carcinoma Cancers 2021'),'up-to-11 較能區分肝功能惡化風險']],
+'c-flow':[['EASL Clinical Practice Guidelines on HCC. J Hepatol 2025;82:315–374','https://easlcampus.eu/sites/default/files/2025-02/EASL_CPG_Management_HCC.pdf','全身性治療適應症'],['健保署藥品給付規定 9.69 免疫檢查點抑制劑（114/2/1 生效）',NHI_ICI,'第一線申請條件'],['同上','','含 bevacizumab 者需排除未完全治療之上消化道出血疑慮，附半年內內視鏡報告']],
+'c-read':[['中國醫藥大學附設醫院 醫病共享決策：晚期肝癌第一線治療','https://www.cmuh.cmu.edu.tw/FileUploads/FileUpload/晚期肝癌第一線治療：我該如何選擇1140916_V2.pdf','中位數不代表個人實際狀況']],
+'c-first':[['SHARP：Llovet JM, et al. N Engl J Med 2008;359:378–390',pm('Llovet sorafenib advanced hepatocellular carcinoma SHARP 2008'),'Sorafenib 中位存活 10.7 個月'],['REFLECT：Kudo M, et al. Lancet 2018;391:1163–1173',pm('Kudo lenvatinib versus sorafenib REFLECT 2018'),'Lenvatinib 中位存活 13.6 個月'],['IMbrave150 更新分析：Cheng AL, et al. J Hepatol 2022;76:862–873',pm('Cheng updated efficacy safety atezolizumab bevacizumab IMbrave150 2022'),'中位存活 19.2 個月'],['HIMALAYA：Abou-Alfa GK, et al. NEJM Evid 2022',pm('Abou-Alfa tremelimumab durvalumab HIMALAYA NEJM Evidence 2022'),'中位存活 16.4 個月'],['CheckMate-9DW：Yau T, et al. Lancet 2025',pm('nivolumab ipilimumab versus lenvatinib or sorafenib CheckMate 9DW'),'中位存活 23.7 個月；劑量依此試驗'],['中國醫藥大學附設醫院 醫病共享決策：晚期肝癌第一線治療（腫瘤縮小率彙整）','https://www.cmuh.cmu.edu.tw/FileUploads/FileUpload/晚期肝癌第一線治療：我該如何選擇1140916_V2.pdf','腫瘤縮小率：2%、19%、30%、20.1%、36%（轉引，原始數字見 [1]–[5]）'],['健保署藥品給付規定 9.69 免疫檢查點抑制劑（114/2/1 生效）',NHI_ICI,'第一線條件、四擇一不得互換、胃鏡要求、免疫組合失敗後不得申請 regorafenib、ramucirumab'],['健保署公告：sorafenib、lenvatinib 給付規定修訂（114/6/1 生效）',NHI_TKI,'限 Child-Pugh A；lenvatinib 失敗後不得申請第二線'],['本院藥劑部，2026 年 12 月','','自費單價']],
+'c-follow':[['健保署公告：sorafenib、lenvatinib 給付規定修訂（114/6/1 生效）',NHI_TKI,'初次 3 個月，之後每 3 個月評估，無惡化可續用'],['健保署藥品給付規定 9.69 免疫檢查點抑制劑（續用規定）；條文彙整見艾肝隨筆','https://hepacalc.tw/%E5%81%A5%E4%BF%9D%E7%B5%A6%E4%BB%98%E6%A2%9D%E4%BB%B6%E5%BD%99%E7%B8%BD/','每 12 週評估；SD 再用 12 週，連續兩次 SD 不得續用'],['醫藥品查驗中心：Tecentriq（HCC）放寬續用規定評估報告','https://www.nhi.gov.tw/ch/dl-89855-2d14fb4c268c4761bd73fe09059a8e4e-1.pdf','放寬案未獲同意，至 115 年 6 月版給付規定仍未放寬（本院查證）']],
+'c-second':[['RESORCE：Bruix J, et al. Lancet 2017;389:56–66',pm('Bruix regorafenib RESORCE hepatocellular carcinoma 2017'),'中位存活 10.6 個月'],['REACH-2：Zhu AX, et al. Lancet Oncol 2019;20:282–296',pm('Zhu ramucirumab REACH-2 alpha-fetoprotein 2019'),'中位存活 8.5 個月'],['CELESTIAL：Abou-Alfa GK, et al. N Engl J Med 2018;379:54–63',pm('Abou-Alfa cabozantinib CELESTIAL 2018'),'中位存活 10.2 個月'],['KEYNOTE-394：Qin S, et al. J Clin Oncol 2023;41:1434–1443',pm('Qin pembrolizumab KEYNOTE-394 Asia 2023'),'中位存活 14.6 個月'],['CheckMate-040：El-Khoueiry AB, et al. Lancet 2017;389:2492–2502',pm('El-Khoueiry nivolumab CheckMate 040 2017'),'sorafenib 後 12 個月存活率約 60%'],['CheckMate-040 nivolumab＋ipilimumab：Yau T, et al. JAMA Oncol 2020;6:e204564',pm('Yau nivolumab ipilimumab sorafenib-treated CheckMate 040 JAMA Oncol 2020'),'中位存活 22.8 個月；第二線劑量依此試驗'],['LEVIATHAN：Lenvatinib vs sorafenib after atezolizumab plus bevacizumab. JHEP Rep 2025','https://cris.unibo.it/retrieve/handle/11585/1044215/cadd9d03-f915-40dd-9c34-b9883b15ed9d/leviathan%20PIIS2589555925002770.pdf','免疫組合後 lenvatinib 中位存活 11.9 個月（回溯性）'],['健保署公告：sorafenib、lenvatinib 給付規定修訂（114/6/1 生效）',NHI_TKI,'lenvatinib 失敗後不得申請 regorafenib、ramucirumab'],['健保署藥品給付規定 9.69（114/2/1）；ramucirumab 納入給付（共擬會議 110 年 2 月）',NHI_ICI,'免疫組合失敗後不得申請 regorafenib、ramucirumab；ramucirumab 限 AFP ≥400'],['健保署公告：nivolumab 肝癌自 2020/4/1 起停止受理新申請（本院查證）','','pembrolizumab 未給付肝癌'],['本院藥劑部，2026 年 12 月','','自費單價']],
+d:[['本院 HCC 治療 protocol（草案），2026 年 11 月','','D 類進入條件、評估與停藥原則'],['Stella L, et al. Liver decompensation in HCC treated with atezolizumab plus bevacizumab. Clin Gastroenterol Hepatol 2025;23:2529–2539','https://doi.org/10.1016/j.cgh.2024.12.028','Child-Pugh B 中位存活 9.83 個月'],['Xie E, et al. ICI for Child-Pugh B advanced HCC: meta-analysis. JAMA Oncol 2023','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10450588/','22 篇、Child-Pugh B 699 人，免疫治療看來安全'],['Choi WM, et al. Nivolumab in Child-Pugh B HCC. Cancers 2020;12:1968','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7409289/','B8–9 存活比 B7 差']],
+'d-drugs':[['健保署公告：sorafenib、lenvatinib 給付規定（114/6/1）；藥品給付規定 9.69（114/2/1）',NHI_TKI,'健保第一線限 Child-Pugh A'],['Stella L, et al. Clin Gastroenterol Hepatol 2025;23:2529–2539','https://doi.org/10.1016/j.cgh.2024.12.028','Atezolizumab＋bevacizumab，Child-Pugh B 中位存活 9.83 個月'],['Atezolizumab plus bevacizumab in patients with Child–Pugh B advanced HCC（韓國）','https://pmc.ncbi.nlm.nih.gov/articles/PMC10495918','Child-Pugh B 中位存活 7.7 個月'],['Fulgenzi CAM, et al. Immunotherapy vs best supportive care for HCC with Child-Pugh B. JAMA Oncol 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11258634','免疫治療 7.50 個月對支持療法 4.04 個月'],['Xie E, et al. ICI for Child-Pugh B advanced HCC: meta-analysis. JAMA Oncol 2023','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10450588/','22 篇、Child-Pugh B 699 人'],['Choi WM, et al. Nivolumab in Child-Pugh B HCC. Cancers 2020;12:1968','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7409289/','中位存活 11.3 週；B8–9 為 7.4 週、B7 為 15.3 週'],['Lenvatinib in uHCC patients who progressed to Child-Pugh B（REFLECT 事後分析）','https://pmc.ncbi.nlm.nih.gov/articles/PMC9425881','僅有治療中惡化為 Child-Pugh B 的事後分析'],['GIDEON 登錄研究（sorafenib 真實世界），相關說明','https://www.targetedonc.com/view/gholam-analyzes-treatment-outcomes-for-advanced-hcc-in-child-pugh-b-population','約 700 位 Child-Pugh B 使用 sorafenib，安全性可接受']],
+e1:[['本院 HCC 治療 protocol（草案），2026 年 11 月','','E1 進入條件、評估與停藥、登錄'],['ICI outcomes across Child-Pugh A, B and C HCC: real-world cohort（264 人）. 2026, PII S2468-2942(26)00231-5','','中位存活 4.2 個月；90 天死亡 40.7%；撐過 90 天者疾病控制率接近 A 級'],['Nivolumab/pembrolizumab in Child-Pugh B/C advanced HCC（61 人）. J Clin Oncol 2021;39(15 suppl):e16184',pm('nivolumab pembrolizumab Child-Pugh B C hepatocellular carcinoma J Clin Oncol 2021 e16184'),'無利尿劑難治性腹水、無門靜脈血栓者存活較好']],
+e2:[['BCLC 2022 update：Reig M, et al. J Hepatol 2022;76:681–693（分期表）','https://pmc.ncbi.nlm.nih.gov/articles/PMC9509692/table/TAB1','D 期：Child-Pugh B–C、PS 3–4，建議 BSC，預期存活 3 個月'],['BCLC 2018 分期與預期存活彙整表','https://pmc.ncbi.nlm.nih.gov/articles/PMC8438858/table/T3','Stage D：ECOG PS 3–4，末期肝功能，3 個月'],['ITA.LI.CA 未治療病人世代：Giannini EG, et al. Hepatology 2015','https://research.unipd.it/retrieve/e14fb269-293f-3de1-e053-1705fe0ac030/Giannini_et_al-2015-Hepatology.pdf','BCLC D 210 人，中位存活 6 個月'],['單中心 254 人世代（BCLC D n=17）','https://pmc.ncbi.nlm.nih.gov/articles/PMC4113259/table/tbl4','BCLC D 中位存活 3.0 個月'],['日本 Child-Pugh C 肝細胞癌未治療組. Anticancer Res 2014;34:3039','https://ar.iiarjournals.org/content/34/6/3039/tab-figures-data','中位存活 0.21 年與 0.17 年（約 2–2.5 個月）'],['BCLC 2025/2026 update：Reig M, et al. J Hepatol','https://air.unimi.it/handle/2434/1224396','未見 D 期存活估計改動（未讀全文）']]
+};
+const T={home:'總圖','a-flow':'A 類分流','a-compare':'A 效果比較',b:'B 類 TACE','c-flow':'C 類流程','c-read':'數字怎麼讀','c-first':'第一線藥物','c-follow':'追蹤與續用','c-second':'第二線藥物',d:'D 類','d-drugs':'D 自費藥物',e1:'E1',e2:'E2'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('refViews').innerHTML=Object.keys(R).map(k=>`<section class="view" id="ref-${k}" data-t="參考資料：${esc(T[k])}" data-up="${k}" data-ref="1"><h1>參考資料：${esc(T[k])}</h1><p class="lead">編號對應內容頁上的 [ ] 標註。</p><ol class="refs">${R[k].map(([a,u,w])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)}<span class="use">${esc(w)}</span></li>`).join('')}</ol><div class="links"><a class="btn" href="#${k}">回到內容頁</a></div></section>`).join('');
+
+const price=[['Sorafenib 蕾莎瓦','200 mg 錠',1070],['Lenvatinib 樂衛瑪','10 mg 膠囊',1209],['Lenvatinib 樂衛瑪','4 mg 膠囊',1209],['Atezolizumab 癌自禦','1200 mg/20 mL',145695],['Bevacizumab 癌思停','100 mg/4 mL',9411],['Durvalumab 抑癌寧','120 mg/2.4 mL',24785],['Durvalumab 抑癌寧','500 mg/10 mL',58695],['Tremelimumab 抑佳妥','300 mg/15 mL',428585],['Nivolumab 保疾伏','100 mg/10 mL',46428],['Nivolumab 保疾伏','20 mg/10 mL',14000],['Ipilimumab 益伏','50 mg/10 mL',123573],['Regorafenib 癌瑞格','40 mg 錠',1034],['Ramucirumab 欣銳擇','100 mg',10119],['Cabozantinib 癌必定','40 mg 錠',4835],['Cabozantinib 癌必定','60 mg 錠',4835],['Pembrolizumab 吉舒達','100 mg/4 mL',59200]];
+const P=Object.fromEntries(price.map(r=>[r[0].split(' ')[0]+'|'+r[1],r[2]]));
+const g=(n,s)=>P[n+'|'+s];
+const f=n=>n.toLocaleString('en-US');
+const calc=[
+['Sorafenib','400 mg 每天兩次 = 每天 4 錠 × 30 天',4*g('Sorafenib','200 mg 錠')*30,'每月'],
+['Lenvatinib（≥60 公斤）','12 mg = 4 mg × 3 顆／天 × 30 天',3*g('Lenvatinib','4 mg 膠囊')*30,'每月'],
+['Lenvatinib（<60 公斤）','8 mg = 4 mg × 2 顆／天 × 30 天',2*g('Lenvatinib','4 mg 膠囊')*30,'每月'],
+['Atezolizumab＋Bevacizumab','1200 mg × 1 支＋bevacizumab 15 mg/kg = 900 mg（9 支）',g('Atezolizumab','1200 mg/20 mL')+9*g('Bevacizumab','100 mg/4 mL'),'每 3 週'],
+['Durvalumab＋Tremelimumab（第一次）','tremelimumab 300 mg × 1 支＋durvalumab 1500 mg（500 mg × 3 支）',g('Tremelimumab','300 mg/15 mL')+3*g('Durvalumab','500 mg/10 mL'),'第一次'],
+['Durvalumab（之後）','1500 mg（500 mg × 3 支）',3*g('Durvalumab','500 mg/10 mL'),'每 4 週'],
+['Nivolumab＋Ipilimumab（CheckMate-9DW 第一線，前 4 次）','nivolumab 1 mg/kg = 60 mg（20 mg × 3 支）＋ipilimumab 3 mg/kg = 180 mg（50 mg × 4 支）',3*g('Nivolumab','20 mg/10 mL')+4*g('Ipilimumab','50 mg/10 mL'),'每 3 週'],
+['Nivolumab（CheckMate-9DW 第一線，之後）','480 mg（100 mg × 5 支，較 4×100＋4×20 便宜）',5*g('Nivolumab','100 mg/10 mL'),'每 4 週'],
+['Regorafenib','160 mg = 40 mg × 4 錠／天，吃 21 天停 7 天',4*g('Regorafenib','40 mg 錠')*21,'每 4 週'],
+['Ramucirumab','8 mg/kg = 480 mg（100 mg × 5 支）',5*g('Ramucirumab','100 mg'),'每 2 週'],
+['Cabozantinib','60 mg × 1 錠／天 × 30 天',g('Cabozantinib','60 mg 錠')*30,'每月'],
+['Pembrolizumab','200 mg（100 mg × 2 支）',2*g('Pembrolizumab','100 mg/4 mL'),'每 3 週'],
+['Nivolumab 單用（第二線）','3 mg/kg = 180 mg，開 100 mg × 2 支',2*g('Nivolumab','100 mg/10 mL'),'每 2 週'],
+['Nivolumab＋Ipilimumab（CheckMate-040 第二線，前 4 次）','同第一線前 4 次',3*g('Nivolumab','20 mg/10 mL')+4*g('Ipilimumab','50 mg/10 mL'),'每 3 週'],
+['Nivolumab（CheckMate-040 第二線，之後）','240 mg = 100 mg × 2 支＋20 mg × 2 支',2*g('Nivolumab','100 mg/10 mL')+2*g('Nivolumab','20 mg/10 mL'),'每 2 週']];
+document.getElementById('priceRows').innerHTML=price.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${f(r[2])}</td></tr>`).join('');
+document.getElementById('calcRows').innerHTML=calc.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[3])} ${f(r[2])}</td></tr>`).join('');
+
+const views=[...document.querySelectorAll('.view')];
+const bUp=document.getElementById('bUp'),bRef=document.getElementById('bRef'),nm=document.getElementById('nm');
+let prev='home';
+const show=()=>{
+ let id=location.hash.slice(1)||'home';
+ let v=document.getElementById(id);
+ if(!v||!v.classList.contains('view')){id='home';v=document.getElementById('home')}
+ views.forEach(x=>x.classList.toggle('on',x===v));
+ const up=v.dataset.up;
+ if(id==='cost'){bUp.href='#'+(['c-first','c-second','d-drugs'].includes(prev)?prev:'c-first');bUp.textContent='返回'}
+ else{bUp.href='#'+(up||'home');bUp.textContent=v.dataset.ref?'回到內容頁':'上一層'}
+ bUp.hidden=!up&&id!=='cost';
+ const hasRef=document.getElementById('ref-'+id);
+ bRef.hidden=!hasRef;if(hasRef)bRef.href='#ref-'+id;
+ nm.textContent=v.dataset.t||'肝癌治療選擇';
+ if(!id.startsWith('ref-')&&id!=='cost')prev=id;
+ window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
